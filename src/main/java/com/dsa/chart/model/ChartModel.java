@@ -16,6 +16,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Core Subject / Model for the HCMC Real Estate Interactive Chart.
@@ -94,7 +95,7 @@ public class ChartModel {
         for (String w : globalWards.keys()) {
             wardTree.insert(w, globalWards.get(w));
         }
-        System.out.printf("Loaded %d listings across %d wards (MergeSort: %.1f ms)%n",
+        System.out.printf(Locale.US, "Loaded %d listings across %d wards (MergeSort: %.1f ms)%n",
             sortedByArea.length, wardTree.size(), startupSortMs);
     }
 
@@ -164,7 +165,7 @@ public class ChartModel {
 
     public void setViewportDirect(Viewport v) {
         this.viewport = v.copy();
-        notifyObservers("VIEWPORT", String.format("Area[%.0f..%.0f] Price[%.1f..%.1f]",
+        notifyObservers("VIEWPORT", String.format(Locale.US, "Area[%.0f..%.0f] Price[%.1f..%.1f]",
             v.xMin, v.xMax, v.yMin, v.yMax));
     }
 

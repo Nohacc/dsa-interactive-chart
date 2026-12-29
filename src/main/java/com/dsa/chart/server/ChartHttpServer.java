@@ -16,6 +16,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -92,7 +93,7 @@ public class ChartHttpServer {
         StringBuilder sb = new StringBuilder("{");
         sb.append("\"totalListings\":").append(model.getTotalListings())
           .append(",\"totalWards\":").append(model.getTotalWards())
-          .append(",\"startupSortMs\":").append(String.format("%.2f", model.getStartupSortMs()))
+          .append(",\"startupSortMs\":").append(String.format(Locale.US, "%.2f", model.getStartupSortMs()))
           .append(",\"metric\":").append(SimpleJson.quote(model.getMetricKey()))
           .append(",\"wardFilter\":").append(SimpleJson.quote(model.getWardFilter()))
           .append(",\"sortDesc\":").append(model.isSortDesc());
@@ -132,7 +133,7 @@ public class ChartHttpServer {
         sb.append("\"metricLabel\":").append(SimpleJson.quote(res.metric().label()))
           .append(",\"unit\":").append(SimpleJson.quote(res.metric().unit()))
           .append(",\"matchedCount\":").append(res.matchedCount())
-          .append(",\"queryMs\":").append(String.format("%.2f", res.queryMs()))
+          .append(",\"queryMs\":").append(String.format(Locale.US, "%.2f", res.queryMs()))
           .append(",\"activeSeries\":[");
 
         int sIdx = 0;
@@ -148,18 +149,18 @@ public class ChartHttpServer {
             WardStat w = ranked[i];
             if (i > 0) sb.append(',');
             sb.append("{\"ward\":").append(SimpleJson.quote(w.ward))
-              .append(",\"value\":").append(String.format("%.2f", res.metric().extract(w)))
+              .append(",\"value\":").append(String.format(Locale.US, "%.2f", res.metric().extract(w)))
               .append(",\"count\":").append(w.count)
-              .append(",\"avgPrice\":").append(String.format("%.2f", w.avgPrice() / 1000.0))
-              .append(",\"avgArea\":").append(String.format("%.1f", w.avgArea()))
-              .append(",\"avgPricePerM2\":").append(String.format("%.1f", w.avgPricePerM2()))
+              .append(",\"avgPrice\":").append(String.format(Locale.US, "%.2f", w.avgPrice() / 1000.0))
+              .append(",\"avgArea\":").append(String.format(Locale.US, "%.1f", w.avgArea()))
+              .append(",\"avgPricePerM2\":").append(String.format(Locale.US, "%.1f", w.avgPricePerM2()))
               .append(",\"seriesValues\":[");
             int j = 0;
             for (String s : model.getActiveSeries()) {
                 if (j++ > 0) sb.append(',');
                 CustomHashTable<String, WardStat> map = res.bySeries().get(s);
                 WardStat sw = (map != null) ? map.get(w.ward) : null;
-                sb.append(sw == null ? "0" : String.format("%.2f", res.metric().extract(sw)));
+                sb.append(sw == null ? "0" : String.format(Locale.US, "%.2f", res.metric().extract(sw)));
             }
             sb.append("]}");
         }
@@ -178,7 +179,7 @@ public class ChartHttpServer {
         StringBuilder sb = new StringBuilder("{");
         sb.append("\"matchedCount\":").append(res.matchedCount())
           .append(",\"binarySearchSlice\":").append(res.binarySearchSlice())
-          .append(",\"queryMs\":").append(String.format("%.2f", res.queryMs()))
+          .append(",\"queryMs\":").append(String.format(Locale.US, "%.2f", res.queryMs()))
           .append(",\"series\":[");
 
         int sIdx = 0;
@@ -192,10 +193,10 @@ public class ChartHttpServer {
                 for (int i = 0; i < pts.size(); i++) {
                     Listing l = pts.get(i);
                     if (i > 0) sb.append(',');
-                    sb.append("[").append(String.format("%.1f", l.area))
-                      .append(",").append(String.format("%.2f", l.price / 1000.0))
+                    sb.append("[").append(String.format(Locale.US, "%.1f", l.area))
+                      .append(",").append(String.format(Locale.US, "%.2f", l.price / 1000.0))
                       .append(",").append(SimpleJson.quote(l.ward))
-                      .append(",").append(String.format("%.1f", l.pricePerM2)).append("]");
+                      .append(",").append(String.format(Locale.US, "%.1f", l.pricePerM2)).append("]");
                 }
             }
             sb.append("]}");
@@ -216,7 +217,7 @@ public class ChartHttpServer {
             if (i > 0) sb.append(',');
             sb.append("{\"ward\":").append(SimpleJson.quote(w.ward))
               .append(",\"count\":").append(w.count)
-              .append(",\"avgPricePerM2\":").append(String.format("%.1f", w.avgPricePerM2())).append("}");
+              .append(",\"avgPricePerM2\":").append(String.format(Locale.US, "%.1f", w.avgPricePerM2())).append("}");
         }
         sb.append("]}");
         return sb.toString();

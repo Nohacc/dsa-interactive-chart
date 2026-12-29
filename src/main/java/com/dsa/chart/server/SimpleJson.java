@@ -49,6 +49,12 @@ public class SimpleJson {
                 switch (esc) {
                     case 'n' -> sb.append('\n');
                     case 't' -> sb.append('\t');
+                    case 'u' -> {
+                        if (i + 4 <= s.length()) {
+                            sb.append((char) Integer.parseInt(s.substring(i, i + 4), 16));
+                            i += 4;
+                        }
+                    }
                     case '"', '\\', '/' -> sb.append(esc);
                     default -> sb.append(esc);
                 }
