@@ -196,45 +196,45 @@ Như thầy và các bạn thấy trên màn hình Terminal, chỉ cần một l
 
 `[Mở trình duyệt Chrome/Safari tại địa chỉ http://localhost:8080 ở chế độ toàn màn hình]`
 
-Đây là giao diện chính của ứng dụng **Interactive Chart**. Phía bên trái là thanh điều khiển gồm: chọn chế độ biểu đồ, bật tắt **Multiple Series**, chọn chỉ số thống kê và chiều sắp xếp, thanh tìm kiếm phường dùng **Binary Search Tree**, và đặc biệt ở góc dưới bên trái là khung **Live Java DSA Metrics** hiển thị thời gian chạy thực tế của thuật toán Java sau mỗi thao tác. Phía trên cùng là thanh công cụ Zoom In, Zoom Out, Reset View, Undo, Redo, mở bảng dữ liệu/nhật ký và nút Export PNG.
+Đây là giao diện chính của ứng dụng **Saigon Estate Chart**. Nhóm thiết kế giao diện nền sáng tối giản để dễ đọc khi chiếu slide và quay video. Trên thanh điều hướng trên cùng có bộ chuyển 2 chế độ **Grouped Bar** và **Scatter Plot**, cụm nút Zoom `- / Reset / +`, nút **Undo / Redo**, nút mở **Table & Log** và nút **Export PNG**. Bên trái là cột chọn **Multiple Series**, chỉ số xếp hạng, ô tìm phường dùng **Binary Search Tree**, và bảng **Java DSA runtime** hiển thị thời gian chạy thực tế của thuật toán Java sau mỗi thao tác.
 
 **Đầu tiên, mình demo chế độ Grouped Bar Chart (So sánh các phường mới):**
-`[Chỉ chuột vào biểu đồ cột đang hiện 3 series màu xanh dương, hồng, xanh lá]`
-Mặc định biểu đồ đang hiển thị 3 loại hình lớn nhất là **Nhà riêng** (màu xanh dương), **Căn hộ chung cư** (màu hồng) và **Đất** (màu xanh lá), xếp hạng theo chỉ số **Avg Price / m²**.
-`[Rê chuột qua 2–3 cột phường đầu tiên để hiện Tooltip chi tiết]`
-Khi mình rê chuột vào bất kỳ phường nào, cột đó sáng lên và hộp Tooltip hiện ngay số tin đăng, giá trị tổng quan và con số chi tiết của từng series đang bật.
+`[Chỉ chuột vào biểu đồ cột đang hiện 3 series: Nhà riêng (xanh ngọc), Căn hộ chung cư (xanh dương), Đất (vàng cam)]`
+Mặc định khi vừa mở, biểu đồ đang xếp hạng theo **Listing Count** (Số lượng tin đăng) với 3 loại hình lớn nhất là **Nhà riêng** màu xanh ngọc, **Căn hộ chung cư** màu xanh dương và **Đất** màu vàng cam. Các bạn thấy chiều cao các cột rất cân đối từ `Long Trường`, `Tân Hưng`, `Tăng Nhơn Phú` cho đến `Hiệp Bình`.
+`[Rê chuột qua 2–3 cột phường đầu tiên để hiện hộp Tooltip nền trắng chi tiết]`
+Khi mình rê chuột vào bất kỳ phường nào, cột đó nổi sáng lên và hộp Tooltip hiện ngay tổng số tin đăng cùng con số chi tiết của từng loại hình đang bật.
 
-`[Tick thêm checkbox "Kho, nhà xưởng" và bỏ chọn "Đất" ở mục Multiple Series]`
-Bây giờ mình thử bật thêm series **Kho, nhà xưởng** và tắt **Đất** — lập tức các nhóm cột cập nhật màu sắc và chiều cao theo đúng 3 series mới. Nếu mình thử tắt hết các series để còn lại 1 cái cuối cùng, hệ thống sẽ giữ lại 1 series đó theo đúng Chart Rule để tránh biểu đồ trống.
+`[Click chọn thêm "Kho, nhà xưởng" và tắt "Đất" ở mục Property types bên trái]`
+Bây giờ mình thử bật thêm series **Kho, nhà xưởng** và tắt **Đất** — lập tức các nhóm cột và bảng chú thích (legend) ở góc trên bên phải biểu đồ tự cập nhật theo đúng 3 series mới. Nếu mình thử tắt đến series cuối cùng, hệ thống sẽ giữ lại 1 series để tránh biểu đồ rơi vào trạng thái trống.
 
-`[Đổi dropdown Metric từ "Avg Price / m²" sang "Listing Count (tin)", rồi bấm nút DESC -> ASC và bấm lại DESC]`
-Tiếp theo, mình đổi chỉ số từ Giá/m² sang **Listing Count** (Số lượng tin đăng) — lúc này `ChartMetricFactory` trả về chiến lược `count` và `MergeSort` xếp hạng lại toàn bộ 167 phường chỉ trong khoảng **10 mili-giây**. Mình bấm nút `DESC` đổi sang `ASC` để xem những phường có ít tin đăng nhất, rồi đổi ngược lại `DESC`.
+`[Đổi dropdown Ranking metric từ "Listing Count (tin)" sang "Avg Price / m² (Triệu/m²)", rồi đổi nút "Order: High to low" sang "Low to high" và chuyển lại "Listing Count"]`
+Tiếp theo, mình đổi chỉ số từ `Listing Count` sang **`Avg Price / m²`** — lúc này `ChartMetricFactory` trả về chiến lược `pricePerM2` và `MergeSort` xếp hạng lại toàn bộ 166 phường chỉ trong khoảng **10 đến 13 mili-giây**. Tiện đây các bạn cũng thấy ngay một điểm thực tế rất thú vị của dữ liệu cào thô: ở `Bà Điểm` có vài tin đăng bị người bán gõ thừa số 0 ở giá khiến cột bị kéo vọt lên. Đó cũng là lý do nhóm chọn `Listing Count` làm chỉ số mặc định lúc mở app để biểu đồ dễ nhìn ngay từ đầu, còn phần dữ liệu giá thô vẫn giữ nguyên trung thực để phân tích trong mục Hạn chế. Bây giờ mình chuyển lại `Listing Count` và thử đổi chiều `High to low` sang `Low to high`.
 
 `[Cuộn con lăn chuột lên/xuống trên biểu đồ cột để Zoom In còn ~6 phường, rồi Zoom Out ra ~25 phường; sau đó giữ chuột kéo ngang sang trái/phải để Pan]`
-Bây giờ mình thao tác **Zoom In / Zoom Out** bằng con lăn chuột: các bạn thấy số lượng phường hiển thị co lại còn 6 phường để đọc tên và so sánh rõ từng cột, hoặc mở rộng ra 25–30 phường để nhìn phân bố rộng hơn. Giữ chuột trái và kéo ngang, mình có thể **Pan** mượt mà lướt qua toàn bộ danh sách 167 phường, chú ý nhãn trục X phía dưới cập nhật liên tục chỉ số thứ tự phường đang xem.
+Bây giờ mình thao tác **Zoom In / Zoom Out** bằng con lăn chuột: số lượng phường hiển thị co lại còn 6 phường để đọc rõ từng cột, hoặc mở rộng ra 25–30 phường để nhìn phân bố rộng hơn. Giữ chuột trái và kéo ngang, mình có thể **Pan** mượt mà lướt qua toàn bộ danh sách 167 phường; nhãn phía dưới trục ngang cập nhật liên tục thứ tự các phường đang xem.
 
 **Thứ hai, mình chuyển sang chế độ Scatter Plot (Diện tích vs. Giá bán):**
-`[Bấm nút "Scatter (Area vs Price)" ở góc trên bên trái]`
-Ở chế độ này, mỗi chấm màu là một tin đăng bất động sản: trục ngang là diện tích tính bằng mét vuông, trục dọc là giá bán tính bằng tỷ đồng.
-`[Rê chuột vào một vài điểm dữ liệu để hiện đường gióng Crosshair và Tooltip]`
-Khi di chuột trên Canvas, đường gióng **Crosshair** bám theo con trỏ và tự động bắt điểm gần nhất để hiện thông tin cụ thể: loại hình gì, thuộc phường mới nào, diện tích bao nhiêu và đơn giá bao nhiêu triệu/m².
+`[Bấm nút "Scatter Plot" trên thanh điều hướng giữa phía trên]`
+Ở chế độ này, mỗi chấm màu có viền trắng là một tin đăng bất động sản: trục ngang là diện tích tính bằng mét vuông, trục dọc là giá bán tính bằng tỷ đồng. Nhìn qua thôi là thấy ngay đặc trưng thị trường TP.HCM: các chấm xanh dương của **Căn hộ chung cư** tụ dày ở khoảng `55–85 m²`, giá `2.5–6 tỷ`; chấm xanh ngọc **Nhà riêng** dốc cao theo diện tích; còn chấm vàng cam của **Đất** trải dài sang các lô diện tích lớn hơn.
+`[Rê chuột vào một vài điểm dữ liệu để hiện đường gióng Crosshair, vòng sáng bao quanh điểm và hộp Tooltip]`
+Khi di chuột trên Canvas, đường gióng **Crosshair** bám theo con trỏ, tự bắt điểm gần nhất trong bán kính 14 pixel với vòng sáng làm nổi bật điểm đó và hiện đầy đủ tên phường, diện tích, giá bán và đơn giá trên mét vuông.
 
 `[Đưa chuột vào vùng khoảng 80 m² và 6 tỷ, cuộn con lăn chuột phóng to sâu vào vùng 40–120 m² x 2–10 tỷ, sau đó giữ chuột kéo Pan qua phải]`
-Bây giờ mình đặt con trỏ chuột ở vùng khoảng 80 m², 6 tỷ đồng rồi cuộn chuột **Zoom In** vào sâu. Các bạn nhìn vào hộp **Live Java DSA Metrics** ở góc dưới bên trái nhé: từ gần 50.000 dòng ban đầu, thuật toán **Binary Search** (`lowerBoundArea` / `upperBoundArea`) đã cắt lát nhanh xuống đúng vùng diện tích đang nhìn và thời gian truy vấn chỉ còn khoảng **2 đến 3 mili-giây**, giúp việc kéo thả **Pan** và cuộn chuột Zoom cực kỳ mượt.
+Bây giờ mình đặt con trỏ chuột ở vùng khoảng `80 m²`, `6 tỷ` rồi cuộn chuột **Zoom In** vào sâu. Các bạn nhìn vào mục **Java DSA runtime** ở góc dưới bên trái: từ gần 50.000 dòng ban đầu, thuật toán **Binary Search** (`lowerBoundArea` / `upperBoundArea`) đã cắt lát nhanh xuống đúng vùng diện tích đang nhìn và thời gian truy vấn chỉ còn khoảng **2 đến 3 mili-giây**.
 
 **Thứ ba, mình demo tìm kiếm phường bằng Binary Search Tree, Undo/Redo, Bảng dữ liệu và Export PNG:**
-`[Gõ "Sài" vào ô Ward Search -> hiện gợi ý "Sài Gòn" -> click chọn "Sài Gòn"]`
-Mình gõ chữ `"Sài"` vào ô tìm kiếm phường — Java duyệt In-order trên `BinarySearchTree` và trả ngay gợi ý `Sài Gòn` kèm số tin đăng. Khi mình chọn `Sài Gòn`, toàn bộ Scatter Plot lọc tức thì chỉ còn các tin đăng tại Phường Sài Gòn.
-`[Bấm nút "All" để bỏ lọc phường]`
+`[Gõ "Sài" vào ô "Search 167 wards..." -> hiện gợi ý "Sài Gòn" -> click chọn "Sài Gòn"]`
+Mình gõ chữ `"Sài"` vào ô tìm kiếm phường — Java duyệt In-order trên `BinarySearchTree` và trả ngay gợi ý `Sài Gòn` kèm số tin đăng. Khi chọn `Sài Gòn`, toàn bộ Scatter Plot lọc tức thì chỉ còn các tin đăng tại Phường Sài Gòn.
+`[Bấm nút "All" bên cạnh ô tìm kiếm để bỏ lọc phường]`
 
-`[Bấm nút "Undo" 2–3 lần liên tiếp, sau đó bấm nút "Redo" 1–2 lần]`
-Tiếp theo mình bấm nút **Undo** trên thanh công cụ: các bạn thấy trạng thái bộ lọc phường và góc nhìn Zoom trước đó được khôi phục chính xác nhờ `CommandManager` và `undoStack`. Bấm **Redo**, hệ thống lấy lại lệnh từ `redoStack` và áp dụng lại ngay.
+`[Bấm nút "Undo" 2–3 lần liên tiếp trên thanh trên cùng, sau đó bấm nút "Redo" 1–2 lần]`
+Tiếp theo mình bấm nút **Undo**: trạng thái bộ lọc phường và góc nhìn Zoom trước đó được khôi phục chính xác nhờ `CommandManager` và `undoStack`. Bấm **Redo**, hệ thống lấy lại lệnh từ `redoStack` và áp dụng lại ngay.
 
-`[Bấm nút "Table & Log" trên thanh công cụ -> xem tab "Ranked Ward Table", sau đó chuyển sang tab "Observer Event Log"]`
-Ở bảng phía dưới, tab đầu tiên hiển thị Top 30 phường đã xếp hạng bằng **MergeSort** với đầy đủ cột số liệu. Chuyển sang tab thứ hai là **Observer Event Log** — đây là dữ liệu lấy trực tiếp từ hàng đợi `CustomQueue` trong `AuditLogObserver`, ghi lại đầy đủ lịch sử từng thao tác `SERIES`, `FILTER`, `VIEWPORT`, `UNDO`, `REDO` kèm giờ phút giây thực tế.
+`[Bấm nút "Table & Log" trên thanh trên cùng -> xem tab "Ranked Ward Table", sau đó chuyển sang tab "Observer Event Log"]`
+Ở khung dữ liệu phía dưới, tab đầu tiên hiển thị Top 30 phường đã xếp hạng bằng **MergeSort** với đầy đủ cột số liệu căn phải gọn gàng. Chuyển sang tab thứ hai là **Observer Event Log** — dữ liệu lấy trực tiếp từ hàng đợi `CustomQueue` trong `AuditLogObserver`, ghi lại đầy đủ lịch sử từng thao tác `SERIES`, `FILTER`, `VIEWPORT`, `UNDO`, `REDO` kèm giờ phút giây thực tế.
 
-`[Bấm nút "Export PNG" ở góc trên bên phải để tải ảnh biểu đồ về máy]`
-Cuối cùng, bấm **Export PNG** sẽ xuất ngay khung hình Canvas hiện tại ra file ảnh `.png` để chèn vào báo cáo hoặc chia sẻ.
+`[Bấm nút "Export PNG" màu xanh ngọc ở góc trên bên phải để tải ảnh biểu đồ về máy]`
+Cuối cùng, bấm **Export PNG** sẽ xuất ngay khung hình Canvas hiện tại ra file ảnh `.png` sắc nét.
 
 ---
 
@@ -264,10 +264,11 @@ Về yêu cầu bắt buộc sử dụng **Git**, nhóm tổ chức lịch sử 
 
 `[Chuyển Slide 12: Hạn chế & Hướng phát triển trong tương lai]`
 
-Nhìn nhận khách quan, hệ thống hiện tại vẫn còn 3 điểm có thể cải tiến thêm trong tương lai:
-1. **Cân bằng cây tìm kiếm:** Hiện tại `BinarySearchTree` là cây nhị phân tìm kiếm cơ bản; dù thực tế khóa nạp từ Hash Table nên cây khá cân bằng, nhưng nâng cấp lên **AVL Tree** hoặc **Red-Black Tree** sẽ đảm bảo $O(\log w)$ ngay cả trong trường hợp xấu nhất khi dữ liệu đầu vào đã được sắp xếp sẵn.
-2. **Xử lý giá trị ngoại lai (Outliers):** Trong dữ liệu bất động sản thô có một số tin đăng người bán gõ nhầm đơn vị giá (ví dụ nhập thừa số 0), làm giá trung bình cộng của vài phường bị kéo cao lên. Về sau có thể thêm tùy chọn tính **Trung vị (Median)** hoặc lọc ngoại lai theo khoảng tứ phân vị IQR.
-3. **Lập chỉ mục không gian 2 chiều:** Hiện Binary Search cắt lát theo trục X (diện tích) trước rồi mới lọc trục Y (giá). Nếu dữ liệu tăng lên hàng triệu dòng, áp dụng cấu trúc cây không gian **QuadTree** hoặc **KD-Tree** sẽ tối ưu đồng thời cả hai trục X và Y.
+Nhìn nhận thẳng thắn các điểm nhóm thấy còn cấn khi chạy thử, hệ thống hiện có 4 hướng có thể cải tiến thêm trong tương lai:
+1. **Xử lý giá trị ngoại lai (Outliers):** Như lúc demo chỉ số `Avg Price / m²` có thấy ở `Bà Điểm`, vài tin đăng bị nhập sai đơn vị kéo lệch giá trung bình cộng. Về sau nhóm có thể bổ sung tính **Trung vị (Median)** hoặc bộ lọc ngoại lai IQR.
+2. **Tối ưu kéo thả Scatter ở góc nhìn rất rộng:** Khi zoom ra quá rộng trên `2.000 m²`, mỗi nhịp kéo chuột đều gọi API `/api/chart/scatter` nên trên máy yếu có thể hơi khựng nhẹ; thêm bước debounce và preview tạm trên Canvas sẽ mượt hơn nữa.
+3. **Cân bằng cây tìm kiếm & Nhãn trên màn hình hẹp:** Nâng cấp `BinarySearchTree` lên **AVL Tree** để đảm bảo $O(\log w)$ ngay cả khi dữ liệu nạp vào đã sắp sẵn; đồng thời tự động ẩn bớt nhãn trục X khi zoom ra 30–35 phường trên màn hình laptop dưới 1000 px.
+4. **Lập chỉ mục không gian 2 chiều:** Hiện Binary Search cắt lát trục X (diện tích) rồi mới lọc trục Y (giá). Nếu mở rộng lên vài triệu bản ghi thì nên dùng **KD-Tree** hoặc **QuadTree**.
 
 `[Chuyển Slide 13: Cảm ơn & Hỏi đáp]`
 
