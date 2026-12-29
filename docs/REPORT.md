@@ -62,7 +62,7 @@ Both views follow the **Multiple Series** rule. Seven property types exist in th
 
 In **Grouped Bar mode**, each ward on the x-axis displays side-by-side bars for the active property types. Users can rank wards by four metrics: `Listing Count`, `Avg Price / m²`, `Avg Price`, or `Avg Area`, sorted either high-to-low or low-to-high. We set `Listing Count` as the startup metric because a few raw scraping typos in price-per-m² (discussed in Section 7.2) otherwise squash most wards into tiny bars on first load. Scrolling the mouse wheel or clicking `+`/`-` zooms the visible ward window between 4 and 35 wards (`barCount`), while dragging horizontally pans `barStart` across all 167 wards.
 
-In **Scatter Plot mode**, each dot represents a listing with `Area (m²)` on the x-axis and `Price (Tỷ VNĐ)` on the y-axis. The default viewport covers `[0, 300] m²` by `[0, 30] Tỷ VNĐ`, which captures most urban housing listings. Scrolling zooms around the mouse cursor position while enforcing `xMin >= 0`, `yMin >= 0`, and a minimum box size of `5 m² × 1 Tỷ VNĐ`. Dragging translates the viewport and triggers a fresh Binary Search query in Java. When a wide zoom level contains thousands of points, the backend stride-samples at most 450 points per series so Canvas stays responsive during dragging. Zooming closer reveals the individual listings directly.
+In **Scatter Plot mode**, each dot represents a listing with `Area (m²)` on the x-axis and `Price (B VND)` on the y-axis. The default viewport covers `[0, 300] m²` by `[0, 30] B VND`, which captures most urban housing listings. Scrolling zooms around the mouse cursor position while enforcing `xMin >= 0`, `yMin >= 0`, and a minimum box size of `5 m² × 1 B VND`. Dragging translates the viewport and triggers a fresh Binary Search query in Java. When a wide zoom level contains thousands of points, the backend stride-samples at most 450 points per series so Canvas stays responsive during dragging. Zooming closer reveals the individual listings directly.
 
 Both charts calculate grid ticks using a 1-2-5 step rule (`CanvasRenderer.niceStep`) so axis numbers stay clean at every zoom level. Hovering displays a tooltip with exact numbers, and in Scatter Plot mode it also draws a dashed crosshair and highlights the nearest dot within 14 pixels.
 
@@ -314,14 +314,14 @@ Two measurements stood out during testing. First, grouping 49,658 listings acros
 ## 6. System Demonstration and Git History
 
 ### 6.1 Application Screenshots
-The frontend uses a flat analytical layout (`HCMC Real Estate - Interactive Chart`) inspired by standard data tools, with the chart canvas centered, property-type checkboxes and BST ward search on the left panel, and zoom/history controls on the top bar.
+The frontend uses a clean analytical layout (`HCMC Real Estate Chart`) with all metrics and units labeled in English (`listings`, `M VND/m²`, `B VND`, `m²`), property-type checkboxes and BST ward search on the left sidebar, and zoom/history controls on the top bar.
 
 1. **Grouped Bar Chart (Startup View, Multiple Series, Zoom & Pan):**  
-   Displays the top wards ranked by `Listing Count` with color-coded bars for `Nhà riêng`, `Căn hộ chung cư`, and `Đất`, along with live Java DSA runtime stats in the bottom-left sidebar.  
+   Displays the top wards ranked by `Listing Count (listings)` with color-coded bars for `Townhouse`, `Apartment`, and `Land`, along with live Java DSA runtime stats in the bottom-left sidebar.  
    `[INSERT SCREENSHOT: Grouped Bar Chart showing multiple series and Java DSA runtime stats]`
 
 2. **Scatter Plot (Zoomed Area vs. Price, Crosshair & Tooltip):**  
-   Shows the Binary Search sliced scatter view for `[0, 300] m² × [0, 30] Tỷ VNĐ` and a zoomed-in region with hover crosshair and listing tooltip.  
+   Shows the Binary Search sliced scatter view for `[0, 300] m² × [0, 30] B VND` with live axis coordinate labels, crosshair, and hover tooltip.  
    `[INSERT SCREENSHOT: Scatter Plot with hover crosshair, tooltip, and BinarySearch slice readout]`
 
 3. **BST Ward Search, Undo/Redo, and Data Drawer:**  

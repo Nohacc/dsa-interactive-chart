@@ -6,6 +6,18 @@ const canvas = document.getElementById("chartCanvas");
 const renderer = new CanvasRenderer(canvas);
 const tooltip = document.getElementById("tooltip");
 
+// Map Vietnamese CSV property types to concise English display labels
+const TYPE_EN = {
+  "Nhà riêng": "Townhouse",
+  "Căn hộ chung cư": "Apartment",
+  "Đất": "Land",
+  "Kho, nhà xưởng": "Warehouse",
+  "Nhà trọ": "Boarding House",
+  "Khách sạn": "Hotel",
+  "Văn phòng": "Office"
+};
+const enType = raw => TYPE_EN[raw] || raw;
+
 let state = null;
 let mode = "bar";
 let barData = null;
@@ -41,21 +53,27 @@ async function refreshChartData() {
     barStart = Math.max(0, Math.min(barStart, Math.max(0, barData.wards.length - barCount)));
     renderTable();
     document.getElementById("chartTitle").textContent =
-      `Ward Ranking by ${barData.metricLabel}` + (state.wardFilter ? ` — ${state.wardFilter}` : "");
+      `Ward Ranking by ${barData.metricLabel}` + (state.wardFilter ? ` (${state.wardFilter})` : "");
+    document.getElementById("chartSubtitle").textContent =
+      "Scroll to zoom visible wards · Drag horizontally to pan across 167 wards · Hover to inspect";
     renderLegend(barData.activeSeries);
-    document.getElementById("dsaMetrics").textContent =
-      `HashTable groups : ${barData.wards.length} wards\n` +
-      `MergeSort time   : ${barData.queryMs} ms\n` +
-      `Matched rows     : ${barData.matchedCount.toLocaleString("en-US")}`;
+    renderDsaMetrics([
+      ["HashTable groups", `${barData.wards.length} wards`],
+      ["MergeSort time", `${barData.queryMs} ms`],
+      ["Matched rows", barData.matchedCount.toLocaleString("en-US")]
+    ]);
   } else {
     scatterData = await api("/api/chart/scatter", "POST", state.viewport);
     document.getElementById("chartTitle").textContent =
-      "Area (m²) vs. Price (Tỷ VNĐ)" + (state.wardFilter ? ` — ${state.wardFilter}` : "");
+      "Area (m²) vs. Price (B VND)" + (state.wardFilter ? ` (${state.wardFilter})` : "");
+    document.getElementById("chartSubtitle").textContent =
+      "Scroll to zoom at cursor · Drag to pan · Hover any point for listing details";
     renderLegend(scatterData.series);
-    document.getElementById("dsaMetrics").textContent =
-      `BinarySearch slice: ${scatterData.binarySearchSlice.toLocaleString("en-US")}\n` +
-      `Matched in view   : ${scatterData.matchedCount.toLocaleString("en-US")}\n` +
-      `Query latency     : ${scatterData.queryMs} ms`;
+    renderDsaMetrics([
+      ["BinarySearch slice", `${scatterData.binarySearchSlice.toLocaleString("en-US")} rows`],
+      ["Matched in view", scatterData.matchedCount.toLocaleString("en-US")],
+      ["Query time", `${scatterData.queryMs} ms`]
+    ]);
   }
   draw();
 }
@@ -71,21 +89,27 @@ function draw() {
 
 function renderLegend(series) {
   document.getElementById("chartLegend").innerHTML = (series || []).map(s =>
-    `<span class="legend-item"><span class="legend-box" style="background:${s.color}"></span>${s.name}</span>`
+    `<span class="legend-item"><span class="legend-dot" style="background:${s.color}"></span>${enType(s.name)}</span>`
+  ).join("");
+}
+
+function renderDsaMetrics(pairs) {
+  document.getElementById("dsaMetrics").innerHTML = pairs.map(([k, v]) =>
+    `<div class="metric-row"><dt>${k}</dt><dd>${v}</dd></div>`
   ).join("");
 }
 
 function renderSidebar() {
   document.getElementById("datasetBadge").textContent =
-    `${state.totalListings.toLocaleString("en-US")} listings | ${state.totalWards} wards | Startup MergeSort: ${state.startupSortMs} ms`;
+    `${state.totalListings.toLocaleString("en-US")} listings · ${state.totalWards} wards · MergeSort ${state.startupSortMs} ms`;
 
   const list = document.getElementById("seriesList");
   list.innerHTML = "";
   for (const s of state.allSeries) {
     const label = document.createElement("label");
-    label.className = "series-item";
+    label.className = "series-item" + (s.active ? " active" : "");
     label.innerHTML = `<input type="checkbox" ${s.active ? "checked" : ""}>
-      <span class="swatch" style="background:${s.color}"></span><span>${s.name}</span>`;
+      <span class="swatch" style="background:${s.color}"></span><span>${enType(s.name)}</span>`;
     label.querySelector("input").onchange = async () => {
       state = await api("/api/series/toggle", "POST", { name: s.name });
       renderSidebar();
@@ -96,7 +120,7 @@ function renderSidebar() {
 
   document.getElementById("metricSelect").value = state.metric;
   document.getElementById("sortBtn").textContent =
-    state.sortDesc ? "Sort: Descending (High → Low)" : "Sort: Ascending (Low → High)";
+    state.sortDesc ? "Order: High to Low" : "Order: Low to High";
   document.getElementById("wardInput").value = state.wardFilter || "";
 
   const undoBtn = document.getElementById("undoBtn");
@@ -114,14 +138,14 @@ function renderSidebar() {
 function renderTable() {
   if (!barData) return;
   const rows = barData.wards.slice(0, 30).map((w, i) => `<tr>
-    <td>${i + 1}</td><td>${w.ward}</td>
+    <td>${i + 1}</td><td><strong>${w.ward}</strong></td>
     <td class="num">${w.count.toLocaleString("en-US")}</td>
     <td class="num">${w.avgPricePerM2}</td>
     <td class="num">${w.avgPrice}</td>
     <td class="num">${w.avgArea}</td>
   </tr>`).join("");
   document.getElementById("drawerTable").innerHTML = `<table>
-    <thead><tr><th>#</th><th>Ward (Phường/Xã Mới)</th><th class="num">Listings</th><th class="num">Price/m² (Tr)</th><th class="num">Avg Price (Tỷ)</th><th class="num">Avg Area (m²)</th></tr></thead>
+    <thead><tr><th>#</th><th>Ward (New 2025)</th><th class="num">Listings</th><th class="num">Avg Price/m² (M VND)</th><th class="num">Avg Price (B VND)</th><th class="num">Avg Area (m²)</th></tr></thead>
     <tbody>${rows}</tbody></table>`;
 }
 
@@ -234,18 +258,18 @@ function updateTooltip() {
     const hit = renderer.barHitBoxes.find(b => mousePos.x >= b.x1 && mousePos.x < b.x2);
     if (!hit) { tooltip.classList.add("hidden"); return; }
     const rows = hit.series.map((s, idx) =>
-      `<div class="tooltip-row"><span><span style="color:${s.color}">■</span> ${s.name}</span><b>${hit.ward.seriesValues[idx]}</b></div>`
+      `<div class="tooltip-row"><span><span style="color:${s.color}">■</span> ${enType(s.name)}</span><b>${hit.ward.seriesValues[idx]}</b></div>`
     ).join("");
-    tooltip.innerHTML = `<div class="tooltip-title">${hit.ward.ward} (${hit.ward.count} tin)</div>
+    tooltip.innerHTML = `<div class="tooltip-title">${hit.ward.ward} (${hit.ward.count} listings)</div>
       <div class="tooltip-row"><span>Overall</span><b>${hit.ward.value} ${barData.unit}</b></div>${rows}`;
   } else {
     if (!hoveredScatterPt) { tooltip.classList.add("hidden"); return; }
     const p = hoveredScatterPt;
-    tooltip.innerHTML = `<div class="tooltip-title"><span style="color:${p.color}">■</span> ${p.type}</div>
+    tooltip.innerHTML = `<div class="tooltip-title"><span style="color:${p.color}">■</span> ${enType(p.type)}</div>
       <div class="tooltip-row"><span>Ward</span><b>${p.ward}</b></div>
       <div class="tooltip-row"><span>Area</span><b>${p.area} m²</b></div>
-      <div class="tooltip-row"><span>Price</span><b>${p.price} Tỷ</b></div>
-      <div class="tooltip-row"><span>Price/m²</span><b>${p.ppm2} Tr/m²</b></div>`;
+      <div class="tooltip-row"><span>Price</span><b>${p.price} B VND</b></div>
+      <div class="tooltip-row"><span>Unit Price</span><b>${p.ppm2} M VND/m²</b></div>`;
   }
   tooltip.style.left = Math.min(renderer.w - 220, Math.max(10, mousePos.x + 14)) + "px";
   tooltip.style.top = Math.max(10, mousePos.y - 12) + "px";

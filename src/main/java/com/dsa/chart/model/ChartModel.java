@@ -28,7 +28,7 @@ public class ChartModel {
         "Nhà riêng", "Căn hộ chung cư", "Đất", "Kho, nhà xưởng", "Nhà trọ", "Khách sạn", "Văn phòng"
     };
     public static final String[] TYPE_COLORS = {
-        "#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd", "#8c564b", "#7f7f7f"
+        "#2563eb", "#f97316", "#10b981", "#8b5cf6", "#ef4444", "#06b6d4", "#64748b"
     };
 
     private Listing[] sortedByArea = new Listing[0];
