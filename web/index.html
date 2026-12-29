@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DSA Interactive Chart — HCMC Real Estate</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <h1>Interactive Chart</h1>
+      <p id="datasetBadge">Loading HCMC dataset...</p>
+    </div>
+
+    <div class="section">
+      <label class="label">Chart Mode</label>
+      <div class="segmented">
+        <button id="modeBar" class="seg-btn active">Grouped Bar (Wards)</button>
+        <button id="modeScatter" class="seg-btn">Scatter (Area vs Price)</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <label class="label">Multiple Series (Property Types)</label>
+      <div id="seriesList" class="series-list"></div>
+    </div>
+
+    <div class="section" id="metricSection">
+      <label class="label">Metric (Factory Pattern) &amp; MergeSort</label>
+      <div class="row">
+        <select id="metricSelect">
+          <option value="pricePerM2">Avg Price / m² (Triệu/m²)</option>
+          <option value="avgPrice">Avg Price (Tỷ VNĐ)</option>
+          <option value="avgArea">Avg Area (m²)</option>
+          <option value="count">Listing Count (tin)</option>
+        </select>
+        <button id="sortBtn" class="btn small" title="Toggle MergeSort order">DESC</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <label class="label">Ward Search (Binary Search Tree)</label>
+      <div class="row">
+        <input id="wardInput" type="text" placeholder="Type ward (e.g. Thảo Điền, Sài Gòn)...">
+        <button id="clearWardBtn" class="btn small">All</button>
+      </div>
+      <div id="wardSuggestions" class="suggestions"></div>
+    </div>
+
+    <div class="section stats-box">
+      <div class="label">Live Java DSA Metrics</div>
+      <div id="dsaMetrics" class="metrics-text">Ready</div>
+    </div>
+  </aside>
+
+  <main class="workspace">
+    <header class="toolbar">
+      <div class="group">
+        <button id="zoomInBtn" class="btn">+ Zoom In</button>
+        <button id="zoomOutBtn" class="btn">− Zoom Out</button>
+        <button id="resetBtn" class="btn">Reset View</button>
+      </div>
+      <div class="group">
+        <button id="undoBtn" class="btn" disabled>↶ Undo</button>
+        <button id="redoBtn" class="btn" disabled>↷ Redo</button>
+        <button id="drawerBtn" class="btn">Table &amp; Log</button>
+        <button id="exportBtn" class="btn primary">Export PNG</button>
+      </div>
+    </header>
+
+    <div class="canvas-wrap">
+      <canvas id="chartCanvas"></canvas>
+      <div id="tooltip" class="tooltip hidden"></div>
+      <div class="hint" id="chartHint">Scroll to Zoom • Drag to Pan • Hover for details</div>
+    </div>
+
+    <section id="drawer" class="drawer hidden">
+      <div class="drawer-tabs">
+        <button id="tabTable" class="tab-btn active">Ranked Ward Table (MergeSort)</button>
+        <button id="tabLogs" class="tab-btn">Observer Event Log (CustomQueue)</button>
+      </div>
+      <div id="drawerTable" class="drawer-body"></div>
+      <div id="drawerLogs" class="drawer-body hidden"></div>
+    </section>
+  </main>
+
+  <script src="canvasRenderer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
