@@ -3,94 +3,88 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Saigon Estate Chart — DSA Interactive Chart</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>HCMC Real Estate — Interactive Chart (DSA)</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <h1>Saigon Estate Chart</h1>
-      <span id="datasetBadge" class="subtitle">Loading HCMC dataset...</span>
+      <h1>HCMC Real Estate — Interactive Chart</h1>
+      <span id="datasetBadge" class="subtitle">Loading...</span>
     </div>
 
-    <div class="segmented" role="tablist" aria-label="Chart mode">
-      <button id="modeBar" class="seg-btn active" role="tab">Grouped Bar</button>
-      <button id="modeScatter" class="seg-btn" role="tab">Scatter Plot</button>
-    </div>
-
-    <div class="actions">
-      <div class="btn-group">
-        <button id="zoomOutBtn" class="icon-btn" title="Zoom Out">−</button>
-        <button id="resetBtn" class="icon-btn text" title="Reset View">Reset</button>
-        <button id="zoomInBtn" class="icon-btn" title="Zoom In">+</button>
+    <div class="toolbar">
+      <div class="mode-tabs">
+        <button id="modeBar" class="tab-switch active">Bar Chart</button>
+        <button id="modeScatter" class="tab-switch">Scatter Plot</button>
       </div>
-      <div class="btn-group">
-        <button id="undoBtn" class="icon-btn text" disabled>Undo</button>
-        <button id="redoBtn" class="icon-btn text" disabled>Redo</button>
-      </div>
-      <button id="drawerBtn" class="ghost-btn">Table &amp; Log</button>
-      <button id="exportBtn" class="primary-btn">Export PNG</button>
+      <span class="sep"></span>
+      <button id="zoomInBtn" class="btn">Zoom In (+)</button>
+      <button id="zoomOutBtn" class="btn">Zoom Out (−)</button>
+      <button id="resetBtn" class="btn">Reset</button>
+      <span class="sep"></span>
+      <button id="undoBtn" class="btn" disabled>Undo</button>
+      <button id="redoBtn" class="btn" disabled>Redo</button>
+      <button id="drawerBtn" class="btn">Data Table / Log</button>
+      <button id="exportBtn" class="btn primary">Export PNG</button>
     </div>
   </header>
 
   <div class="layout">
     <aside class="sidebar">
-      <section class="panel-group">
-        <h2 class="section-title">Property types</h2>
+      <div class="panel">
+        <div class="panel-title">Property Types (Multiple Series)</div>
         <div id="seriesList" class="series-list"></div>
-      </section>
+      </div>
 
-      <section class="panel-group" id="metricSection">
-        <h2 class="section-title">Ranking metric</h2>
-        <select id="metricSelect" class="control-input">
+      <div class="panel" id="metricSection">
+        <div class="panel-title">Metric &amp; Sort (MergeSort)</div>
+        <select id="metricSelect" class="field">
+          <option value="count">Listing Count (tin)</option>
           <option value="pricePerM2">Avg Price / m² (Triệu/m²)</option>
           <option value="avgPrice">Avg Price (Tỷ VNĐ)</option>
           <option value="avgArea">Avg Area (m²)</option>
-          <option value="count">Listing Count (tin)</option>
         </select>
-        <button id="sortBtn" class="sort-toggle">Order: High to low</button>
-      </section>
+        <button id="sortBtn" class="btn full">Sort: Descending (High → Low)</button>
+      </div>
 
-      <section class="panel-group search-group">
-        <h2 class="section-title">Ward filter (BST)</h2>
-        <div class="search-row">
-          <input id="wardInput" class="control-input" type="text" placeholder="Search 167 wards...">
-          <button id="clearWardBtn" class="clear-btn" title="Show all wards">All</button>
+      <div class="panel search-panel">
+        <div class="panel-title">Ward Search (BST)</div>
+        <div class="row">
+          <input id="wardInput" class="field" type="text" placeholder="Filter by ward...">
+          <button id="clearWardBtn" class="btn">All</button>
         </div>
         <div id="wardSuggestions" class="suggestions"></div>
-      </section>
+      </div>
 
-      <section class="panel-group metrics-panel">
-        <h2 class="section-title">Java DSA runtime</h2>
-        <dl id="dsaMetrics" class="metrics-list"></dl>
-      </section>
+      <div class="panel stats-panel">
+        <div class="panel-title">Java DSA Benchmark</div>
+        <div id="dsaMetrics" class="metrics-box">Ready</div>
+      </div>
     </aside>
 
-    <main class="stage-column">
-      <div class="chart-card">
-        <div class="chart-header">
-          <div>
-            <h2 id="chartTitle" class="chart-title">Ward Ranking by Average Price / m²</h2>
-            <p id="chartSubtitle" class="chart-sub">Scroll to zoom, drag to pan, hover for detailed breakdown</p>
-          </div>
+    <main class="main">
+      <div class="chart-area">
+        <div class="chart-top">
+          <div id="chartTitle" class="chart-title">Ward Ranking by Listing Count</div>
           <div id="chartLegend" class="legend"></div>
         </div>
         <div class="canvas-wrap">
           <canvas id="chartCanvas"></canvas>
           <div id="tooltip" class="tooltip hidden"></div>
         </div>
+        <div class="status-bar" id="chartSubtitle">
+          Mouse wheel: Zoom in/out | Click &amp; drag: Pan | Hover: Inspect values
+        </div>
       </div>
 
       <section id="drawer" class="drawer hidden">
-        <div class="drawer-header">
-          <div class="drawer-tabs">
-            <button id="tabTable" class="tab-btn active">Ranked Ward Table (MergeSort)</button>
-            <button id="tabLogs" class="tab-btn">Observer Event Log (CustomQueue)</button>
+        <div class="drawer-bar">
+          <div>
+            <button id="tabTable" class="drawer-tab active">Ranked Ward Table (MergeSort)</button>
+            <button id="tabLogs" class="drawer-tab">Observer Event Log (CustomQueue)</button>
           </div>
-          <button id="closeDrawerBtn" class="clear-btn">Close</button>
+          <button id="closeDrawerBtn" class="btn">Close</button>
         </div>
         <div id="drawerTable" class="drawer-body"></div>
         <div id="drawerLogs" class="drawer-body hidden"></div>

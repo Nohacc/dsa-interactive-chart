@@ -196,13 +196,13 @@ Như thầy và các bạn thấy trên màn hình Terminal, chỉ cần một l
 
 `[Mở trình duyệt Chrome/Safari tại địa chỉ http://localhost:8080 ở chế độ toàn màn hình]`
 
-Đây là giao diện chính của ứng dụng **Saigon Estate Chart**. Nhóm thiết kế giao diện nền sáng tối giản để dễ đọc khi chiếu slide và quay video. Trên thanh điều hướng trên cùng có bộ chuyển 2 chế độ **Grouped Bar** và **Scatter Plot**, cụm nút Zoom `- / Reset / +`, nút **Undo / Redo**, nút mở **Table & Log** và nút **Export PNG**. Bên trái là cột chọn **Multiple Series**, chỉ số xếp hạng, ô tìm phường dùng **Binary Search Tree**, và bảng **Java DSA runtime** hiển thị thời gian chạy thực tế của thuật toán Java sau mỗi thao tác.
+Đây là giao diện chính của ứng dụng **HCMC Real Estate — Interactive Chart**. Nhóm thiết kế giao diện phẳng, nền trắng kiểu công cụ phân tích dữ liệu (giống Matplotlib / Google Charts) với khung trục có vạch chia rõ ràng để dễ đọc khi thuyết trình. Trên thanh công cụ trên cùng có nút chuyển 2 chế độ **Bar Chart** và **Scatter Plot**, cụm nút **Zoom In (+) / Zoom Out (−) / Reset**, nút **Undo / Redo**, **Data Table / Log** và **Export PNG**. Bên trái là danh sách checkbox **Multiple Series**, chọn chỉ số xếp hạng, ô tìm phường dùng **Binary Search Tree**, và khung **Java DSA Benchmark** hiển thị thời gian chạy thực tế của thuật toán Java sau mỗi thao tác.
 
-**Đầu tiên, mình demo chế độ Grouped Bar Chart (So sánh các phường mới):**
-`[Chỉ chuột vào biểu đồ cột đang hiện 3 series: Nhà riêng (xanh ngọc), Căn hộ chung cư (xanh dương), Đất (vàng cam)]`
-Mặc định khi vừa mở, biểu đồ đang xếp hạng theo **Listing Count** (Số lượng tin đăng) với 3 loại hình lớn nhất là **Nhà riêng** màu xanh ngọc, **Căn hộ chung cư** màu xanh dương và **Đất** màu vàng cam. Các bạn thấy chiều cao các cột rất cân đối từ `Long Trường`, `Tân Hưng`, `Tăng Nhơn Phú` cho đến `Hiệp Bình`.
-`[Rê chuột qua 2–3 cột phường đầu tiên để hiện hộp Tooltip nền trắng chi tiết]`
-Khi mình rê chuột vào bất kỳ phường nào, cột đó nổi sáng lên và hộp Tooltip hiện ngay tổng số tin đăng cùng con số chi tiết của từng loại hình đang bật.
+**Đầu tiên, mình demo chế độ Bar Chart (So sánh các phường mới):**
+`[Chỉ chuột vào biểu đồ cột đang hiện 3 series: Nhà riêng (xanh lam), Căn hộ chung cư (cam), Đất (xanh lá)]`
+Mặc định khi vừa mở, biểu đồ đang xếp hạng theo **Listing Count** (Số lượng tin đăng) với 3 loại hình lớn nhất là **Nhà riêng** màu xanh lam, **Căn hộ chung cư** màu cam và **Đất** màu xanh lá. Các bạn thấy chiều cao các cột rất cân đối từ `Long Trường`, `Tân Hưng`, `Tăng Nhơn Phú` cho đến `Hiệp Bình`.
+`[Rê chuột qua 2–3 cột phường đầu tiên để hiện số trên đầu cột và hộp Tooltip chi tiết]`
+Khi mình rê chuột vào bất kỳ phường nào, cột đó nổi sáng lên, hiện giá trị trực tiếp trên đầu cột và hộp Tooltip hiện ngay tổng số tin đăng cùng con số chi tiết của từng loại hình đang bật.
 
 `[Click chọn thêm "Kho, nhà xưởng" và tắt "Đất" ở mục Property types bên trái]`
 Bây giờ mình thử bật thêm series **Kho, nhà xưởng** và tắt **Đất** — lập tức các nhóm cột và bảng chú thích (legend) ở góc trên bên phải biểu đồ tự cập nhật theo đúng 3 series mới. Nếu mình thử tắt đến series cuối cùng, hệ thống sẽ giữ lại 1 series để tránh biểu đồ rơi vào trạng thái trống.
@@ -215,7 +215,7 @@ Bây giờ mình thao tác **Zoom In / Zoom Out** bằng con lăn chuột: số 
 
 **Thứ hai, mình chuyển sang chế độ Scatter Plot (Diện tích vs. Giá bán):**
 `[Bấm nút "Scatter Plot" trên thanh điều hướng giữa phía trên]`
-Ở chế độ này, mỗi chấm màu có viền trắng là một tin đăng bất động sản: trục ngang là diện tích tính bằng mét vuông, trục dọc là giá bán tính bằng tỷ đồng. Nhìn qua thôi là thấy ngay đặc trưng thị trường TP.HCM: các chấm xanh dương của **Căn hộ chung cư** tụ dày ở khoảng `55–85 m²`, giá `2.5–6 tỷ`; chấm xanh ngọc **Nhà riêng** dốc cao theo diện tích; còn chấm vàng cam của **Đất** trải dài sang các lô diện tích lớn hơn.
+Ở chế độ này, mỗi chấm màu là một tin đăng bất động sản: trục ngang là diện tích tính bằng mét vuông, trục dọc là giá bán tính bằng tỷ đồng. Nhìn qua thôi là thấy ngay đặc trưng thị trường TP.HCM: các chấm màu cam của **Căn hộ chung cư** tụ dày ở khoảng `55–85 m²`, giá `2.5–6 tỷ`; chấm xanh lam **Nhà riêng** dốc cao theo diện tích; còn chấm xanh lá của **Đất** trải dài sang các lô diện tích lớn hơn.
 `[Rê chuột vào một vài điểm dữ liệu để hiện đường gióng Crosshair, vòng sáng bao quanh điểm và hộp Tooltip]`
 Khi di chuột trên Canvas, đường gióng **Crosshair** bám theo con trỏ, tự bắt điểm gần nhất trong bán kính 14 pixel với vòng sáng làm nổi bật điểm đó và hiện đầy đủ tên phường, diện tích, giá bán và đơn giá trên mét vuông.
 
@@ -233,7 +233,7 @@ Tiếp theo mình bấm nút **Undo**: trạng thái bộ lọc phường và g�
 `[Bấm nút "Table & Log" trên thanh trên cùng -> xem tab "Ranked Ward Table", sau đó chuyển sang tab "Observer Event Log"]`
 Ở khung dữ liệu phía dưới, tab đầu tiên hiển thị Top 30 phường đã xếp hạng bằng **MergeSort** với đầy đủ cột số liệu căn phải gọn gàng. Chuyển sang tab thứ hai là **Observer Event Log** — dữ liệu lấy trực tiếp từ hàng đợi `CustomQueue` trong `AuditLogObserver`, ghi lại đầy đủ lịch sử từng thao tác `SERIES`, `FILTER`, `VIEWPORT`, `UNDO`, `REDO` kèm giờ phút giây thực tế.
 
-`[Bấm nút "Export PNG" màu xanh ngọc ở góc trên bên phải để tải ảnh biểu đồ về máy]`
+`[Bấm nút "Export PNG" màu xanh dương ở góc trên bên phải để tải ảnh biểu đồ về máy]`
 Cuối cùng, bấm **Export PNG** sẽ xuất ngay khung hình Canvas hiện tại ra file ảnh `.png` sắc nét.
 
 ---

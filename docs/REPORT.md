@@ -314,7 +314,7 @@ Two measurements stood out during testing. First, grouping 49,658 listings acros
 ## 6. System Demonstration and Git History
 
 ### 6.1 Application Screenshots
-The frontend uses a light layout (`Saigon Estate Chart`) with the chart canvas centered, property-type toggles and BST ward search on the left rail, and zoom/history controls on the top bar.
+The frontend uses a flat analytical layout (`HCMC Real Estate - Interactive Chart`) inspired by standard data tools, with the chart canvas centered, property-type checkboxes and BST ward search on the left panel, and zoom/history controls on the top bar.
 
 1. **Grouped Bar Chart (Startup View, Multiple Series, Zoom & Pan):**  
    Displays the top wards ranked by `Listing Count` with color-coded bars for `Nhà riêng`, `Căn hộ chung cư`, and `Đất`, along with live Java DSA runtime stats in the bottom-left sidebar.  

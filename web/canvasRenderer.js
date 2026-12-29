@@ -1,12 +1,13 @@
 /**
  * Pure HTML5 Canvas 2D Chart Renderer (zero external chart libraries).
- * Architectural light theme: top-rounded grouped bars, crisp scatter points, 1-2-5 adaptive grids.
+ * Classic Matplotlib / Google Charts analytical style: sharp axes, outward tick marks,
+ * dashed gridlines, square-topped grouped bars, and crisp scatter points.
  */
 class CanvasRenderer {
   constructor(canvas) {
     this.canvas = canvas;
     this.ctx = canvas.getContext("2d");
-    this.pad = { top: 20, right: 24, bottom: 84, left: 72 };
+    this.pad = { top: 18, right: 24, bottom: 86, left: 70 };
     this.barHitBoxes = [];
     this.scatterHitPoints = [];
   }
@@ -21,7 +22,6 @@ class CanvasRenderer {
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  /** Adaptive 1-2-5 tick spacing for clean axis labels at any zoom level. */
   niceStep(range, targetTicks = 6) {
     const rough = Math.max(range, 1e-6) / targetTicks;
     const pow10 = Math.pow(10, Math.floor(Math.log10(rough)));
@@ -31,7 +31,7 @@ class CanvasRenderer {
   }
 
   formatNum(v) {
-    if (v >= 1000) return (v / 1000).toFixed(1) + "k";
+    if (v >= 1000) return v.toLocaleString("en-US", { maximumFractionDigits: 0 });
     return v < 10 && v % 1 !== 0 ? v.toFixed(1) : Math.round(v).toString();
   }
 
@@ -48,77 +48,89 @@ class CanvasRenderer {
     const wards = barData.wards || [];
     const series = barData.activeSeries || [];
     const slice = wards.slice(startIdx, startIdx + visibleCount);
-    if (!slice.length) return this.drawEmpty("No wards match the current filter.");
+    if (!slice.length) return this.drawEmpty("No matching wards.");
 
     let yMax = 1;
     for (const w of slice) {
       for (const v of w.seriesValues) if (v > yMax) yMax = v;
     }
-    yMax *= 1.14;
+    yMax *= 1.12;
 
-    // Horizontal hairline grid & Y labels
+    // Horizontal dashed grid + Y ticks
     const yStep = this.niceStep(yMax, 6);
-    ctx.font = "500 12px Inter, -apple-system, sans-serif";
+    ctx.font = "11.5px -apple-system, Arial, sans-serif";
     ctx.textAlign = "right";
     ctx.textBaseline = "middle";
     for (let v = 0; v <= yMax; v += yStep) {
       const py = Math.round(top + plotH - (v / yMax) * plotH) + 0.5;
-      ctx.strokeStyle = v === 0 ? "#d0d5dd" : "#eef0f4";
-      ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(left, py); ctx.lineTo(left + plotW, py); ctx.stroke();
-      ctx.fillStyle = "#667085";
-      ctx.fillText(this.formatNum(v), left - 10, py);
+      if (v > 0) {
+        ctx.strokeStyle = "#e5e7eb";
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.moveTo(left, py); ctx.lineTo(left + plotW, py); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      // Outward Y tick mark
+      ctx.strokeStyle = "#333333";
+      ctx.beginPath(); ctx.moveTo(left - 5, py); ctx.lineTo(left, py); ctx.stroke();
+      ctx.fillStyle = "#333333";
+      ctx.fillText(this.formatNum(v), left - 9, py);
     }
 
-    // Grouped bars with top-rounded corners
+    // Crisp rectangular bars
     const groupW = plotW / slice.length;
-    const innerPad = Math.min(16, groupW * 0.16);
-    const gap = Math.min(4, Math.max(2, groupW * 0.03));
+    const innerPad = Math.min(14, groupW * 0.14);
+    const gap = Math.min(3, Math.max(1, groupW * 0.02));
     const usableW = Math.max(6, groupW - innerPad * 2);
-    const barW = Math.max(4, (usableW - gap * Math.max(0, series.length - 1)) / Math.max(1, series.length));
+    const barW = Math.max(3, (usableW - gap * Math.max(0, series.length - 1)) / Math.max(1, series.length));
 
     slice.forEach((w, i) => {
       const gx = left + i * groupW;
+      const centerX = Math.round(gx + groupW / 2) + 0.5;
       const isHovered = hoverX !== null && hoverX >= gx && hoverX < gx + groupW;
 
       if (isHovered) {
-        ctx.fillStyle = "rgba(15, 118, 110, 0.06)";
-        ctx.beginPath();
-        ctx.roundRect(gx + 3, top, groupW - 6, plotH, 6);
-        ctx.fill();
+        ctx.fillStyle = "rgba(26, 115, 232, 0.07)";
+        ctx.fillRect(gx, top, groupW, plotH);
       }
 
       w.seriesValues.forEach((val, sIdx) => {
         if (val <= 0) return;
-        const bh = Math.max(2, (val / yMax) * plotH);
+        const bh = Math.max(1, (val / yMax) * plotH);
         const bx = gx + innerPad + sIdx * (barW + gap);
         const by = top + plotH - bh;
-        const radius = Math.min(5, barW / 2, bh);
+        ctx.fillStyle = series[sIdx]?.color || "#1f77b4";
+        ctx.fillRect(bx, by, barW, bh);
 
-        ctx.fillStyle = series[sIdx]?.color || "#0f766e";
-        ctx.globalAlpha = isHovered ? 1 : 0.88;
-        ctx.beginPath();
-        ctx.roundRect(bx, by, barW, bh, [radius, radius, 0, 0]);
-        ctx.fill();
+        // Show numeric bar value when zoomed in or hovered
+        if ((slice.length <= 8 || isHovered) && bh > 12) {
+          ctx.fillStyle = "#333333";
+          ctx.font = "10.5px -apple-system, Arial, sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "bottom";
+          ctx.fillText(this.formatNum(val), bx + barW / 2, by - 3);
+        }
       });
-      ctx.globalAlpha = 1;
 
       this.barHitBoxes.push({ x1: gx, x2: gx + groupW, ward: w, series });
 
-      // Tilted ward label
+      // Outward X tick mark
+      ctx.strokeStyle = "#333333";
+      ctx.beginPath(); ctx.moveTo(centerX, top + plotH); ctx.lineTo(centerX, top + plotH + 5); ctx.stroke();
+
+      // Angled ward label
       ctx.save();
-      ctx.translate(gx + groupW / 2, top + plotH + 12);
-      ctx.rotate(-Math.PI / 5.5);
-      ctx.font = isHovered ? "600 12px Inter, -apple-system, sans-serif" : "500 12px Inter, -apple-system, sans-serif";
+      ctx.translate(centerX, top + plotH + 10);
+      ctx.rotate(-Math.PI / 5.2);
+      ctx.font = isHovered ? "bold 11.5px -apple-system, Arial, sans-serif" : "11.5px -apple-system, Arial, sans-serif";
       ctx.textAlign = "right";
       ctx.textBaseline = "middle";
-      ctx.fillStyle = isHovered ? "#0f766e" : "#344054";
+      ctx.fillStyle = isHovered ? "#1a73e8" : "#222222";
       ctx.fillText(w.ward, 0, 0);
       ctx.restore();
     });
 
-    this.drawAxes(left, top, plotW, plotH,
-      `Showing wards ${startIdx + 1} to ${startIdx + slice.length} of ${wards.length}`,
+    this.drawPlotBox(left, top, plotW, plotH,
+      `Wards ${startIdx + 1}–${startIdx + slice.length} of ${wards.length}`,
       `${barData.metricLabel} (${barData.unit})`);
   }
 
@@ -137,17 +149,21 @@ class CanvasRenderer {
 
     const xStep = this.niceStep(vp.xMax - vp.xMin, 7);
     const yStep = this.niceStep(vp.yMax - vp.yMin, 6);
-    ctx.font = "500 12px Inter, -apple-system, sans-serif";
+    ctx.font = "11.5px -apple-system, Arial, sans-serif";
 
     // Vertical grid & X ticks
     ctx.textAlign = "center";
     ctx.textBaseline = "top";
     for (let x = Math.ceil(vp.xMin / xStep) * xStep; x <= vp.xMax; x += xStep) {
       const px = Math.round(toPx(x)) + 0.5;
-      ctx.strokeStyle = "#eef0f4";
+      ctx.strokeStyle = "#e5e7eb";
+      ctx.setLineDash([3, 3]);
       ctx.beginPath(); ctx.moveTo(px, top); ctx.lineTo(px, top + plotH); ctx.stroke();
-      ctx.fillStyle = "#667085";
-      ctx.fillText(this.formatNum(x), px, top + plotH + 10);
+      ctx.setLineDash([]);
+      ctx.strokeStyle = "#333333";
+      ctx.beginPath(); ctx.moveTo(px, top + plotH); ctx.lineTo(px, top + plotH + 5); ctx.stroke();
+      ctx.fillStyle = "#333333";
+      ctx.fillText(this.formatNum(x), px, top + plotH + 8);
     }
 
     // Horizontal grid & Y ticks
@@ -155,38 +171,37 @@ class CanvasRenderer {
     ctx.textBaseline = "middle";
     for (let y = Math.ceil(vp.yMin / yStep) * yStep; y <= vp.yMax; y += yStep) {
       const py = Math.round(toPy(y)) + 0.5;
-      ctx.strokeStyle = "#eef0f4";
+      ctx.strokeStyle = "#e5e7eb";
+      ctx.setLineDash([3, 3]);
       ctx.beginPath(); ctx.moveTo(left, py); ctx.lineTo(left + plotW, py); ctx.stroke();
-      ctx.fillStyle = "#667085";
-      ctx.fillText(this.formatNum(y), left - 10, py);
+      ctx.setLineDash([]);
+      ctx.strokeStyle = "#333333";
+      ctx.beginPath(); ctx.moveTo(left - 5, py); ctx.lineTo(left, py); ctx.stroke();
+      ctx.fillStyle = "#333333";
+      ctx.fillText(this.formatNum(y), left - 9, py);
     }
 
-    // Plot points clipped cleanly inside chart frame
+    // Plot scatter points (clean classic Matplotlib dots)
     ctx.save();
     ctx.beginPath(); ctx.rect(left, top, plotW, plotH); ctx.clip();
-
     for (const s of (scatterData.series || [])) {
       ctx.fillStyle = s.color;
-      ctx.strokeStyle = "#ffffff";
-      ctx.lineWidth = 0.8;
+      ctx.globalAlpha = 0.62;
       for (const p of s.points) {
         const px = toPx(p[0]), py = toPy(p[1]);
-        ctx.globalAlpha = 0.72;
         ctx.beginPath();
-        ctx.arc(px, py, 3.8, 0, Math.PI * 2);
+        ctx.arc(px, py, 3.0, 0, Math.PI * 2);
         ctx.fill();
-        ctx.globalAlpha = 0.9;
-        ctx.stroke();
         this.scatterHitPoints.push({ px, py, area: p[0], price: p[1], ward: p[2], ppm2: p[3], type: s.name, color: s.color });
       }
     }
     ctx.globalAlpha = 1;
 
-    // Crosshair & active point highlight ring
+    // Hairline crosshair
     if (mousePos && mousePos.x >= left && mousePos.x <= left + plotW && mousePos.y >= top && mousePos.y <= top + plotH) {
-      ctx.strokeStyle = "rgba(15, 118, 110, 0.25)";
-      ctx.setLineDash([4, 4]);
-      ctx.lineWidth = 1;
+      ctx.strokeStyle = "#888888";
+      ctx.setLineDash([4, 3]);
+      ctx.lineWidth = 0.9;
       ctx.beginPath();
       ctx.moveTo(mousePos.x, top); ctx.lineTo(mousePos.x, top + plotH);
       ctx.moveTo(left, mousePos.y); ctx.lineTo(left + plotW, mousePos.y);
@@ -196,48 +211,48 @@ class CanvasRenderer {
 
     if (hoveredPoint) {
       ctx.beginPath();
-      ctx.arc(hoveredPoint.px, hoveredPoint.py, 7.5, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(15, 118, 110, 0.16)";
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(hoveredPoint.px, hoveredPoint.py, 4.8, 0, Math.PI * 2);
+      ctx.arc(hoveredPoint.px, hoveredPoint.py, 5.2, 0, Math.PI * 2);
       ctx.fillStyle = hoveredPoint.color;
       ctx.fill();
-      ctx.strokeStyle = "#ffffff";
-      ctx.lineWidth = 1.8;
+      ctx.strokeStyle = "#000000";
+      ctx.lineWidth = 1.4;
       ctx.stroke();
     }
     ctx.restore();
 
-    this.drawAxes(left, top, plotW, plotH, "Area (m²)", "Price (Tỷ VNĐ)");
+    this.drawPlotBox(left, top, plotW, plotH, "Area (m²)", "Price (Tỷ VNĐ)");
   }
 
-  drawAxes(left, top, plotW, plotH, xLabel, yLabel) {
+  /** Draws full 4-sided scientific plot frame with crisp dark left/bottom axes. */
+  drawPlotBox(left, top, plotW, plotH, xLabel, yLabel) {
     const ctx = this.ctx;
-    ctx.strokeStyle = "#d0d5dd";
+    ctx.strokeStyle = "#cbd5e1";
     ctx.lineWidth = 1;
+    ctx.strokeRect(left + 0.5, top + 0.5, plotW, plotH);
+
+    ctx.strokeStyle = "#333333";
     ctx.beginPath();
     ctx.moveTo(left + 0.5, top);
     ctx.lineTo(left + 0.5, top + plotH + 0.5);
     ctx.lineTo(left + plotW, top + plotH + 0.5);
     ctx.stroke();
 
-    ctx.fillStyle = "#475467";
-    ctx.font = "600 12px Inter, -apple-system, sans-serif";
+    ctx.fillStyle = "#222222";
+    ctx.font = "600 12px -apple-system, Arial, sans-serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "alphabetic";
     ctx.fillText(xLabel, left + plotW / 2, this.h - 10);
 
     ctx.save();
-    ctx.translate(18, top + plotH / 2);
+    ctx.translate(16, top + plotH / 2);
     ctx.rotate(-Math.PI / 2);
     ctx.fillText(yLabel, 0, 0);
     ctx.restore();
   }
 
   drawEmpty(msg) {
-    this.ctx.fillStyle = "#667085";
-    this.ctx.font = "500 14px Inter, -apple-system, sans-serif";
+    this.ctx.fillStyle = "#5f6368";
+    this.ctx.font = "13px -apple-system, Arial, sans-serif";
     this.ctx.textAlign = "center";
     this.ctx.fillText(msg, this.w / 2, this.h / 2);
   }

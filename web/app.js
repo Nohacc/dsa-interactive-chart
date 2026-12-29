@@ -41,27 +41,21 @@ async function refreshChartData() {
     barStart = Math.max(0, Math.min(barStart, Math.max(0, barData.wards.length - barCount)));
     renderTable();
     document.getElementById("chartTitle").textContent =
-      `Ward Ranking by ${barData.metricLabel}` + (state.wardFilter ? ` (${state.wardFilter})` : "");
-    document.getElementById("chartSubtitle").textContent =
-      "Scroll to zoom visible wards, drag horizontally to pan across all 167 wards";
+      `Ward Ranking by ${barData.metricLabel}` + (state.wardFilter ? ` — ${state.wardFilter}` : "");
     renderLegend(barData.activeSeries);
-    renderDsaMetrics([
-      ["HashTable groups", `${barData.wards.length} wards`],
-      ["MergeSort time", `${barData.queryMs} ms`],
-      ["Matched listings", barData.matchedCount.toLocaleString()]
-    ]);
+    document.getElementById("dsaMetrics").textContent =
+      `HashTable groups : ${barData.wards.length} wards\n` +
+      `MergeSort time   : ${barData.queryMs} ms\n` +
+      `Matched rows     : ${barData.matchedCount.toLocaleString("en-US")}`;
   } else {
     scatterData = await api("/api/chart/scatter", "POST", state.viewport);
     document.getElementById("chartTitle").textContent =
-      "Area vs. Price Distribution" + (state.wardFilter ? ` (${state.wardFilter})` : "");
-    document.getElementById("chartSubtitle").textContent =
-      "Scroll to zoom at cursor, drag to pan, hover any point for listing details";
+      "Area (m²) vs. Price (Tỷ VNĐ)" + (state.wardFilter ? ` — ${state.wardFilter}` : "");
     renderLegend(scatterData.series);
-    renderDsaMetrics([
-      ["BinarySearch slice", `${scatterData.binarySearchSlice.toLocaleString()} rows`],
-      ["Matched in view", scatterData.matchedCount.toLocaleString()],
-      ["Query latency", `${scatterData.queryMs} ms`]
-    ]);
+    document.getElementById("dsaMetrics").textContent =
+      `BinarySearch slice: ${scatterData.binarySearchSlice.toLocaleString("en-US")}\n` +
+      `Matched in view   : ${scatterData.matchedCount.toLocaleString("en-US")}\n` +
+      `Query latency     : ${scatterData.queryMs} ms`;
   }
   draw();
 }
@@ -77,36 +71,32 @@ function draw() {
 
 function renderLegend(series) {
   document.getElementById("chartLegend").innerHTML = (series || []).map(s =>
-    `<span class="legend-item"><span class="legend-dot" style="background:${s.color}"></span>${s.name}</span>`
-  ).join("");
-}
-
-function renderDsaMetrics(pairs) {
-  document.getElementById("dsaMetrics").innerHTML = pairs.map(([k, v]) =>
-    `<div class="metric-row"><dt>${k}</dt><dd>${v}</dd></div>`
+    `<span class="legend-item"><span class="legend-box" style="background:${s.color}"></span>${s.name}</span>`
   ).join("");
 }
 
 function renderSidebar() {
   document.getElementById("datasetBadge").textContent =
-    `${state.totalListings.toLocaleString()} listings, ${state.totalWards} wards (Startup MergeSort ${state.startupSortMs} ms)`;
+    `${state.totalListings.toLocaleString("en-US")} listings | ${state.totalWards} wards | Startup MergeSort: ${state.startupSortMs} ms`;
 
   const list = document.getElementById("seriesList");
   list.innerHTML = "";
   for (const s of state.allSeries) {
-    const item = document.createElement("div");
-    item.className = "series-item" + (s.active ? " active" : "");
-    item.innerHTML = `<span class="series-left"><span class="swatch" style="background:${s.color}"></span><span>${s.name}</span></span><span class="check-mark">✓</span>`;
-    item.onclick = async () => {
+    const label = document.createElement("label");
+    label.className = "series-item";
+    label.innerHTML = `<input type="checkbox" ${s.active ? "checked" : ""}>
+      <span class="swatch" style="background:${s.color}"></span><span>${s.name}</span>`;
+    label.querySelector("input").onchange = async () => {
       state = await api("/api/series/toggle", "POST", { name: s.name });
       renderSidebar();
       await refreshChartData();
     };
-    list.appendChild(item);
+    list.appendChild(label);
   }
 
   document.getElementById("metricSelect").value = state.metric;
-  document.getElementById("sortBtn").textContent = state.sortDesc ? "Order: High to low" : "Order: Low to high";
+  document.getElementById("sortBtn").textContent =
+    state.sortDesc ? "Sort: Descending (High → Low)" : "Sort: Ascending (Low → High)";
   document.getElementById("wardInput").value = state.wardFilter || "";
 
   const undoBtn = document.getElementById("undoBtn");
@@ -116,20 +106,16 @@ function renderSidebar() {
   undoBtn.title = state.undoLabel || "Nothing to undo";
   redoBtn.title = state.redoLabel || "Nothing to redo";
 
-  const logEl = document.getElementById("drawerLogs");
-  logEl.innerHTML = state.logs.slice().reverse().map(line => {
-    const idx = line.indexOf("]");
-    return idx > 0
-      ? `<div class="log-line"><strong>${line.slice(0, idx + 1)}</strong>${line.slice(idx + 1)}</div>`
-      : `<div class="log-line">${line}</div>`;
-  }).join("") || `<p class="log-line">No events recorded yet.</p>`;
+  document.getElementById("drawerLogs").innerHTML =
+    state.logs.slice().reverse().map(line => `<div class="log-line">${line}</div>`).join("") ||
+    `<div class="log-line">No events recorded yet.</div>`;
 }
 
 function renderTable() {
   if (!barData) return;
   const rows = barData.wards.slice(0, 30).map((w, i) => `<tr>
-    <td>${i + 1}</td><td><strong>${w.ward}</strong></td>
-    <td class="num">${w.count.toLocaleString()}</td>
+    <td>${i + 1}</td><td>${w.ward}</td>
+    <td class="num">${w.count.toLocaleString("en-US")}</td>
     <td class="num">${w.avgPricePerM2}</td>
     <td class="num">${w.avgPrice}</td>
     <td class="num">${w.avgArea}</td>
@@ -138,8 +124,6 @@ function renderTable() {
     <thead><tr><th>#</th><th>Ward (Phường/Xã Mới)</th><th class="num">Listings</th><th class="num">Price/m² (Tr)</th><th class="num">Avg Price (Tỷ)</th><th class="num">Avg Area (m²)</th></tr></thead>
     <tbody>${rows}</tbody></table>`;
 }
-
-// --- Zoom & Pan ---
 
 function applyZoom(factor, pivotPx = null) {
   if (mode === "bar") {
@@ -250,25 +234,23 @@ function updateTooltip() {
     const hit = renderer.barHitBoxes.find(b => mousePos.x >= b.x1 && mousePos.x < b.x2);
     if (!hit) { tooltip.classList.add("hidden"); return; }
     const rows = hit.series.map((s, idx) =>
-      `<div class="tooltip-row"><span><span style="color:${s.color}">●</span> ${s.name}</span><b>${hit.ward.seriesValues[idx]}</b></div>`
+      `<div class="tooltip-row"><span><span style="color:${s.color}">■</span> ${s.name}</span><b>${hit.ward.seriesValues[idx]}</b></div>`
     ).join("");
-    tooltip.innerHTML = `<div class="tooltip-title">${hit.ward.ward}</div>
-      <div class="tooltip-row"><span>Overall (${hit.ward.count} listings)</span><b>${hit.ward.value} ${barData.unit}</b></div>${rows}`;
+    tooltip.innerHTML = `<div class="tooltip-title">${hit.ward.ward} (${hit.ward.count} tin)</div>
+      <div class="tooltip-row"><span>Overall</span><b>${hit.ward.value} ${barData.unit}</b></div>${rows}`;
   } else {
     if (!hoveredScatterPt) { tooltip.classList.add("hidden"); return; }
     const p = hoveredScatterPt;
-    tooltip.innerHTML = `<div class="tooltip-title"><span style="color:${p.color}">●</span> ${p.type}</div>
+    tooltip.innerHTML = `<div class="tooltip-title"><span style="color:${p.color}">■</span> ${p.type}</div>
       <div class="tooltip-row"><span>Ward</span><b>${p.ward}</b></div>
       <div class="tooltip-row"><span>Area</span><b>${p.area} m²</b></div>
       <div class="tooltip-row"><span>Price</span><b>${p.price} Tỷ</b></div>
-      <div class="tooltip-row"><span>Unit price</span><b>${p.ppm2} Tr/m²</b></div>`;
+      <div class="tooltip-row"><span>Price/m²</span><b>${p.ppm2} Tr/m²</b></div>`;
   }
-  tooltip.style.left = Math.min(renderer.w - 235, Math.max(12, mousePos.x + 14)) + "px";
-  tooltip.style.top = Math.max(12, mousePos.y - 14) + "px";
+  tooltip.style.left = Math.min(renderer.w - 220, Math.max(10, mousePos.x + 14)) + "px";
+  tooltip.style.top = Math.max(10, mousePos.y - 12) + "px";
   tooltip.classList.remove("hidden");
 }
-
-// --- Controls ---
 
 document.getElementById("modeBar").onclick = () => switchMode("bar");
 document.getElementById("modeScatter").onclick = () => switchMode("scatter");
@@ -349,7 +331,7 @@ document.getElementById("tabLogs").onclick = () => {
 
 document.getElementById("exportBtn").onclick = () => {
   const link = document.createElement("a");
-  link.download = `saigon-estate-chart-${mode}.png`;
+  link.download = `hcmc-interactive-chart-${mode}.png`;
   link.href = canvas.toDataURL("image/png");
   link.click();
 };
