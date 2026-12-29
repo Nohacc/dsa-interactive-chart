@@ -8,8 +8,6 @@
 **Submission Date:** `[INSERT SUBMISSION DATE]`  
 **GitHub Repository:** `[INSERT GITHUB REPO URL]`
 
----
-
 ### Group Members and Task Division
 
 | No. | Full Name | Student ID | Main Responsibilities | Contribution |
@@ -17,8 +15,6 @@
 | 1 | Nguyễn Vũ Phương Nghi | ITCSIU22282 | System architecture, OOP class diagrams, 3 design patterns (`Factory`, `Command`, `Observer`), report writing | 33.3% |
 | 2 | Nguyễn Nhật Huy | ITDSIU25013 | CSV ward cleaning audit, Java data structures (`CustomStack`, `CustomQueue`, `DoublyLinkedList`, `CustomHashTable`, `BinarySearchTree`), `MergeSort` and `Binary Search` | 33.3% |
 | 3 | Phùng Lê Minh Triết | ITDSIU25054 | Java HTTP server (`ChartHttpServer`, `SimpleJson`), HTML5 Canvas UI (`canvasRenderer.js`, `app.js`), testing and demo video | 33.3% |
-
----
 
 ## 1. Introduction
 
@@ -32,8 +28,6 @@ The main goal of the project was to implement the underlying data structures and
 2. Write five custom data structures (`CustomStack`, `CustomQueue`, `DoublyLinkedList`, `CustomHashTable`, `BinarySearchTree`) and two core algorithms (`MergeSort`, `Binary Search`) from scratch in Java.
 3. Apply three OOP design patterns (`Factory`, `Command`, and `Observer`) in places where they simplify real features.
 4. Build a clean GUI using plain HTML5 Canvas and Vanilla JavaScript served by the JDK built-in `HttpServer`, tracked with a structured Git commit history.
-
----
 
 ## 2. Dataset Preparation and Chart Rules
 
@@ -65,8 +59,6 @@ In **Grouped Bar mode**, each ward on the x-axis displays side-by-side bars for 
 In **Scatter Plot mode**, each dot represents a listing with `Area (m²)` on the x-axis and `Price (B VND)` on the y-axis. The default viewport covers `[0, 300] m²` by `[0, 30] B VND`, which captures most urban housing listings. Scrolling zooms around the mouse cursor position while enforcing `xMin >= 0`, `yMin >= 0`, and a minimum box size of `5 m² × 1 B VND`. Dragging translates the viewport and triggers a fresh Binary Search query in Java. When a wide zoom level contains thousands of points, the backend stride-samples at most 450 points per series so Canvas stays responsive during dragging. Zooming closer reveals the individual listings directly.
 
 Both charts calculate grid ticks using a 1-2-5 step rule (`CanvasRenderer.niceStep`) so axis numbers stay clean at every zoom level. Hovering displays a tooltip with exact numbers, and in Scatter Plot mode it also draws a dashed crosshair and highlights the nearest dot within 14 pixels.
-
----
 
 ## 3. System Architecture and Object-Oriented Design
 
@@ -266,8 +258,6 @@ We added three design patterns where they directly reduced repeated code in `Cha
 
 **Observer Pattern (`ChartObserver.java`):** Rather than hardcoding logging calls inside every setter of `ChartModel`, `ChartModel` keeps a `DoublyLinkedList<ChartObserver>` and calls `notifyObservers(event, detail)` whenever series, filters, or viewport bounds change. `AuditLogObserver` registers itself at server startup and stores the 15 most recent timestamped events in a `CustomQueue<String>`. The frontend renders that queue inside the bottom drawer so anyone testing the app can watch state events happen in order.
 
----
-
 ## 4. Data Structures and Algorithms Implementation
 
 ### 4.1 Custom Data Structures (`com.dsa.chart.dsa`)
@@ -290,8 +280,6 @@ Choosing MergeSort over QuickSort involved a clear memory-for-predictability tra
 
 For Scatter Plot zoom and pan queries, `DataAlgorithms` provides two **Binary Search** helpers: `lowerBoundArea(sortedByArea, xMin)` finds the first index where `area >= xMin`, and `upperBoundArea(sortedByArea, xMax)` finds the first index where `area > xMax`. Because `sortedByArea` is sorted once at startup, every zoom or pan request in `ChartModel.queryScatterData()` jumps straight to the `[lo, hi)` slice in $O(\log n)$ time instead of scanning all 49,658 listings from index 0.
 
----
-
 ## 5. Time and Space Complexity Analysis
 
 Let $n = 49{,}658$ be the total number of listings, $w = 167$ be the number of unique wards, $s \le 7$ be the number of active property-type series, and $k$ be the number of listings inside the zoomed area interval `[xMin, xMax]`.
@@ -308,8 +296,6 @@ Let $n = 49{,}658$ be the total number of listings, $w = 167$ be the number of u
 | Log chart event | `AuditLogObserver` (`CustomQueue`) | $O(1)$ | $O(1)$ (capped at 15) | < 0.01 ms |
 
 Two measurements stood out during testing. First, grouping 49,658 listings across 166 active wards and sorting them took only **10.66 ms** in Java. Doing that same grouping with linear array lookups instead of `CustomHashTable` would have required up to $49{,}658 \times 167 \approx 8.3$ million string comparisons on every filter change. Second, on the Scatter Plot query for `[40, 120] m²`, Binary Search located both bounds in at most $2 \times \lceil \log_2(49{,}658) \rceil = 32$ comparisons and returned the matching points in **2.58 ms**. As the user zooms into a tighter range like `[50, 70] m²`, $k$ shrinks further and latency drops close to 1 ms.
-
----
 
 ## 6. System Demonstration and Git History
 
@@ -347,8 +333,6 @@ f21d863 feat(dsa): implement CustomStack, CustomQueue, DoublyLinkedList, CustomH
 
 `[INSERT SCREENSHOT: GitHub repository Commits History showing commits from all 3 team members]`
 
----
-
 ## 7. Testing, Limitations, and Future Work
 
 ### 7.1 Bugs Found During Testing
@@ -369,13 +353,9 @@ While the project meets all course requirements, several real limitations showed
 4. **X-axis label crowding on small screens:** When zooming out to 30-35 wards on a narrow laptop window (under 1000 px wide), angled Vietnamese ward names with accents sit close together at the bottom of the bar chart. Auto-skipping every second tick label above 24 visible bars would prevent crowding.
 5. **1D Binary Search vs. 2D Spatial Index:** Right now Binary Search filters `area` (x-axis) in $O(\log n)$ and scans `price` (y-axis) linearly inside `[lo, hi)`. If the dataset grew from 50,000 rows to several million rows, a **KD-Tree** or **QuadTree** would be needed to prune both axes together.
 
----
-
 ## 8. Conclusion
 
 Our group built a working Interactive Chart application for 49,658 Ho Chi Minh City real estate listings across 167 merged wards. Every core data structure (`CustomStack`, `CustomQueue`, `DoublyLinkedList`, `CustomHashTable`, `BinarySearchTree`) and algorithm (`MergeSort`, `Binary Search`) was written from scratch in Java and paired with three OOP design patterns (`Factory`, `Command`, `Observer`) and a plain HTML5 Canvas interface. Benchmark results show startup sorting in 8.10 ms, full ward aggregation in 10.66 ms, and Binary Search scatter slicing in 2.58 ms, confirming that choosing the right data structures keeps interactive visualization fast even without external frameworks.
-
----
 
 ## 9. References
 1. Robert Lafore, *Data Structures and Algorithms in Java* (2nd Edition), Sams Publishing, 2002.
