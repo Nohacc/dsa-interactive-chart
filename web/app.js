@@ -88,9 +88,13 @@ function draw() {
 }
 
 function renderLegend(series) {
-  document.getElementById("chartLegend").innerHTML = (series || []).map(s =>
+  let html = (series || []).map(s =>
     `<span class="legend-item"><span class="legend-dot" style="background:${s.color}"></span>${enType(s.name)}</span>`
   ).join("");
+  if (mode === "bar" && series && series.length > 1) {
+    html += `<span class="legend-item"><span style="display:inline-block;width:14px;height:2px;background:#0f172a;vertical-align:middle"></span>Overall (Rank)</span>`;
+  }
+  document.getElementById("chartLegend").innerHTML = html;
 }
 
 function renderDsaMetrics(pairs) {

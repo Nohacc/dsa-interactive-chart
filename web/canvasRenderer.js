@@ -50,9 +50,11 @@ class CanvasRenderer {
     const slice = wards.slice(startIdx, startIdx + visibleCount);
     if (!slice.length) return this.drawEmpty("No wards match the current filter.");
 
+    const showOverall = series.length > 1;
     let yMax = 1;
     for (const w of slice) {
       for (const v of w.seriesValues) if (v > yMax) yMax = v;
+      if (showOverall && w.value > yMax) yMax = w.value;
     }
     yMax *= 1.13;
 
@@ -131,6 +133,29 @@ class CanvasRenderer {
       ctx.fillText(w.ward, 0, 0);
       ctx.restore();
     });
+
+    // Draw Overall ranking trend line when comparing multiple series
+    if (showOverall && slice.length > 1) {
+      const pts = slice.map((w, i) => ({
+        x: left + i * groupW + groupW / 2,
+        y: top + plotH - (w.value / yMax) * plotH
+      }));
+      ctx.strokeStyle = "rgba(15, 23, 42, 0.72)";
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      pts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+      ctx.stroke();
+
+      for (const p of pts) {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffffff";
+        ctx.fill();
+        ctx.strokeStyle = "#0f172a";
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+      }
+    }
 
     this.drawAxes(left, top, plotW, plotH,
       `Wards ${startIdx + 1}–${startIdx + slice.length} of ${wards.length}`,
