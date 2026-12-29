@@ -1,298 +1,282 @@
 # KỊCH BẢN THUYẾT TRÌNH VIDEO 30 PHÚT
-## ĐỒ ÁN MÔN DATA STRUCTURES AND ALGORITHMS (IT013IU) — INTERACTIVE CHART
+## MÔN DATA STRUCTURES AND ALGORITHMS (IT013IU) — ĐỀ TÀI: INTERACTIVE CHART
 
-- **Thời lượng mục tiêu:** 30 phút (tốc độ đọc tự nhiên ~130 từ/phút, đã tính thời gian chuyển slide, mở code và thao tác Live Demo).
-- **Nhóm thực hiện:** 3 thành viên (chia đều mỗi người 10 phút).
-- **Quy ước trong kịch bản:** Nội dung trong ngoặc vuông `[...]` là chỉ dẫn thao tác màn hình, chuyển slide hoặc mở file code — **không đọc thành tiếng**.
+- **Thời lượng:** 30 phút (chia đều 3 thành viên, mỗi người 10 phút).
+- **Cách đọc:** Câu ngắn, từ đơn giản, đọc chậm rãi tự nhiên như đang nói chuyện trực tiếp. Phần nằm trong dấu ngoặc vuông `[...]` là thao tác màn hình hoặc chuyển slide — **không đọc ra tiếng**.
 
-### Bảng phân bổ thời gian tổng quan
+### Bảng chia giờ cho 3 thành viên
 
-| Thành viên | Khung giờ | Thời lượng | Phần phụ trách chính |
+| Thành viên | Khung giờ | Thời lượng | Phần trình bày |
 | :--- | :---: | :---: | :--- |
-| **Thành viên 1** (`[TÊN TV1]`) | `00:00 – 10:00` | 10 phút | Mở đầu, Bài toán & Dataset TP.HCM, Chart Rules, Kiến trúc hệ thống, UML Class Diagrams & 3 Design Patterns |
-| **Thành viên 2** (`[TÊN TV2]`) | `10:00 – 20:00` | 10 phút | Làm sạch dữ liệu CSV, Giải thích code 5 cấu trúc dữ liệu Java (`Stack`, `Queue`, `DoublyLinkedList`, `HashTable`, `BST`) & 2 thuật toán (`MergeSort`, `Binary Search`) |
-| **Thành viên 3** (`[TÊN TV3]`) | `20:00 – 30:00` | 10 phút | Live Demo toàn bộ ứng dụng, Phân tích độ phức tạp Big-O & Benchmark, Lỗi thực tế & Git History, Hạn chế & Kết luận |
+| **Thành viên 1** (`[TÊN TV1]`) | `00:00 – 10:00` | 10 phút | Giới thiệu nhóm & bài toán, Luật biểu đồ (Chart Rules), Cấu trúc chương trình, UML & 3 Design Patterns |
+| **Thành viên 2** (`[TÊN TV2]`) | `10:00 – 20:00` | 10 phút | Cách làm sạch file CSV, Mở code Java giải thích 5 cấu trúc dữ liệu (`Stack`, `Queue`, `DoublyLinkedList`, `HashTable`, `BST`) & 2 thuật toán (`MergeSort`, `Binary Search`) |
+| **Thành viên 3** (`[TÊN TV3]`) | `20:00 – 30:00` | 10 phút | Live Demo đầy đủ trên Safari, Độ phức tạp Big-O & số đo thực tế, Lỗi gặp lúc test, Lịch sử Git, Hạn chế & Kết luận |
 
 ---
 
 # PHẦN 1 — THÀNH VIÊN 1 (`00:00 – 10:00` | 10 phút)
 
-## 1.1. Mở đầu & Giới thiệu bài toán (`00:00 – 02:30`)
+## 1.1. Mở đầu & Bài toán nhóm chọn (`00:00 – 02:30`)
 
-`[Hiển thị Slide 1: Trang bìa — Tên môn học IT013IU, Tên đề tài "Interactive Chart — HCMC Real Estate Analytics", danh sách 3 thành viên và MSSV]`
+`[Mở Slide 1: Trang bìa có tên môn IT013IU, tên đề tài "HCMC Real Estate — Interactive Chart", tên và MSSV 3 thành viên]`
 
 **Thành viên 1:**
-Xin chào thầy Trần Thanh Tùng và các bạn. Mình là `[TÊN TV1]`, đại diện cho nhóm gồm ba thành viên là mình, bạn `[TÊN TV2]` và bạn `[TÊN TV3]`. Hôm nay nhóm mình xin trình bày đồ án môn Data Structures and Algorithms với đề tài số 4: **Interactive Chart** — Biểu đồ tương tác phân tích dữ liệu bất động sản Thành phố Hồ Chí Minh.
+Xin chào thầy Trần Thanh Tùng và các bạn. Mình là `[TÊN TV1]`. Nhóm mình có ba thành viên là mình, bạn `[TÊN TV2]` và bạn `[TÊN TV3]`. Hôm nay nhóm mình trình bày đồ án môn Data Structures and Algorithms với đề tài số 4 là **Interactive Chart**, tức là biểu đồ tương tác.
 
-`[Chuyển Slide 2: Bối cảnh bài toán & Yêu cầu đề bài]`
+`[Chuyển Slide 2: Giới thiệu bộ dữ liệu nhà đất TP.HCM]`
 
-Trước hết, tại sao nhóm mình lại chọn xây dựng Interactive Chart trên bộ dữ liệu thực tế thay vì chỉ vẽ vài điểm dữ liệu giả lập nhỏ lẻ? Như thầy và các bạn đã biết, từ tháng 7 năm 2025 theo Nghị quyết 1685 của Ủy ban Thường vụ Quốc hội, TP.HCM đã thực hiện sáp nhập đơn vị hành chính cấp xã xuống còn 168 phường, xã và đặc khu mới. Nhóm mình thu thập được bộ dữ liệu thực tế hơn **51.300 tin đăng bất động sản** trên toàn địa bàn TP.HCM, bao gồm 7 loại hình như Nhà riêng, Căn hộ chung cư, Đất, Kho nhà xưởng, Nhà trọ, Khách sạn và Văn phòng.
+Thay vì vẽ vài con số giả định nhỏ, nhóm mình làm biểu đồ trên dữ liệu thật của thị trường nhà đất TP.HCM. Từ tháng 7 năm 2025, theo Nghị quyết 1685, TP.HCM mở rộng sáp nhập thêm Bình Dương và Bà Rịa – Vũng Tàu, chia lại thành 168 phường, xã và đặc khu mới. Nhóm mình có file dữ liệu gồm hơn **51.300 tin đăng nhà đất** với 7 loại hình như Nhà phố (`Townhouse`), Chung cư (`Apartment`), Đất (`Land`), Kho xưởng (`Warehouse`), Nhà trọ (`Boarding House`), Khách sạn (`Hotel`) và Văn phòng (`Office`).
 
-Với gần 50.000 dòng dữ liệu như vậy, nếu chỉ xuất một biểu đồ ảnh tĩnh bình thường thì người xem gần như không thể nhìn thấy gì cả — chữ ở trục ngang sẽ chồng chéo lên nhau, còn các điểm dữ liệu thì dính chặt thành một khối. Do đó, người dùng cần một **Interactive Chart** cho phép phóng to, thu nhỏ — tức là **Zoom in / Zoom out**, kéo thả xem vùng khác (**Pan**), bật tắt so sánh nhiều nhóm dữ liệu cùng lúc (**Multiple Series**), tìm kiếm nhanh theo tên phường mới, và xếp hạng tức thì theo giá hoặc diện tích.
+Với gần 50.000 dòng dữ liệu như vậy, nếu chỉ vẽ một tấm hình biểu đồ bình thường thì sẽ không đọc được gì cả. 167 cái tên phường sẽ dính chồng lên nhau, còn mấy chục nghìn điểm giá nhà sẽ nằm đè thành một cục. Vì vậy, người dùng cần một **Interactive Chart** để có thể phóng to, thu nhỏ (**Zoom in / Zoom out**), kéo sang vùng khác (**Pan**), bật tắt nhiều nhóm nhà đất cùng lúc (**Multiple Series**), và tìm nhanh một phường mình muốn xem.
 
-Và để mọi thao tác tương tác đó phản hồi gần như ngay lập tức trên gần 50.000 dòng dữ liệu mà không bị giật lag, cốt lõi đằng sau chính là việc chọn đúng **Data Structures** và **Algorithms** — đây cũng chính là mục tiêu lớn nhất mà môn DSA hướng tới.
+`[Chuyển Slide 3: Các yêu cầu nhóm đã làm xong theo Slide 13 tuần 00]`
 
-`[Chuyển Slide 3: Mục tiêu & Tóm tắt các yêu cầu đã hoàn thành theo Syllabus]`
-
-Đối chiếu với yêu cầu trên slide tuần 00 của môn học, nhóm mình đã hoàn thành đầy đủ toàn bộ các hạng mục bắt buộc và hướng tới các tiêu chí điểm thưởng:
-- Thứ nhất, cài đặt đầy đủ chức năng cốt lõi: **Zoom in/out**, **Pan**, và **Multiple Series** trên giao diện đồ họa (**GUI**).
-- Thứ hai, tự viết 100% từ đầu bằng **Java** toàn bộ 5 cấu trúc dữ liệu (`CustomStack`, `CustomQueue`, `DoublyLinkedList`, `CustomHashTable`, `BinarySearchTree`) và 2 thuật toán trọng tâm (`MergeSort` và `Binary Search`), không dùng thư viện biểu đồ ngoài.
-- Thứ ba, áp dụng 3 **Design Patterns** thực tế gồm **Factory**, **Command** và **Observer**, quản lý lịch sử mã nguồn bằng **Git**, và kết hợp giao diện **HTML5 Canvas + Vanilla JavaScript** cho trải nghiệm mượt mà.
+Bám theo đúng bảng điểm tuần 00 của thầy, nhóm mình đã làm đủ các phần sau:
+- Làm đầy đủ tính năng chính: **Zoom in/out**, **Pan**, và **Multiple Series** trên giao diện web trực quan (**GUI**).
+- Tự code 100% bằng **Java** toàn bộ 5 cấu trúc dữ liệu (`CustomStack`, `CustomQueue`, `DoublyLinkedList`, `CustomHashTable`, `BinarySearchTree`) và 2 thuật toán (`MergeSort`, `Binary Search`), không dùng thư viện biểu đồ ngoài.
+- Áp dụng 3 **Design Patterns** là **Factory**, **Command** và **Observer**, dùng **Git** lưu lịch sử code, và viết phần giao diện bằng **JavaScript + HTML5 Canvas** thuần.
 
 ---
 
-## 1.2. Quy tắc biểu đồ (Chart Rules) & Kiến trúc hệ thống (`02:30 – 05:30`)
+## 1.2. Luật biểu đồ (Chart Rules) & Cách tổ chức chương trình (`02:30 – 05:30`)
 
-`[Chuyển Slide 4: Chart Rules — Quy tắc hoạt động của 2 chế độ biểu đồ]`
+`[Chuyển Slide 4: Luật hoạt động của 2 loại biểu đồ]`
 
-Tiếp theo, mình xin trình bày phần **Chart Rules** — tức là các quy tắc vận hành của biểu đồ tương tác mà nhóm đã thiết kế. Ứng dụng của nhóm gồm hai chế độ biểu đồ đồng bộ với nhau:
+Tiếp theo, mình nói về **Chart Rules**, tức là các quy tắc hoạt động của biểu đồ. Ứng dụng có 2 chế độ biểu đồ dùng chung một bộ lọc và một lịch sử Undo/Redo.
 
-Chế độ thứ nhất là **Grouped Bar Chart** dùng để so sánh và xếp hạng các phường mới. Trục ngang hiển thị các phường đã được sắp xếp, còn trục dọc hiển thị chỉ số mà người dùng chọn như Giá trung bình trên mét vuông, Giá trung bình theo tỷ đồng, Diện tích trung bình hoặc Số lượng tin đăng. Trong mỗi phường, các cột màu nằm cạnh nhau đại diện cho từng loại hình bất động sản đang được bật — đây chính là tính năng **Multiple Series**. Nhóm đặt ra một quy tắc an toàn là hệ thống luôn giữ tối thiểu 1 series đang bật để biểu đồ không bao giờ rơi vào trạng thái trống do bấm nhầm. Khi người dùng cuộn chuột hoặc bấm nút cộng trừ để Zoom in/out ở chế độ Bar Chart, cửa sổ hiển thị sẽ co giãn linh hoạt từ **4 phường** để soi chi tiết cho đến **35 phường** để nhìn tổng quan; còn khi giữ chuột kéo ngang, người dùng có thể lướt mượt qua toàn bộ 167 phường.
+Chế độ đầu tiên là **Grouped Bar** dùng để so sánh và xếp hạng các phường. Trục ngang là tên các phường mới, còn trục dọc là chỉ số thống kê bằng tiếng Anh gồm: số tin đăng (`listings`), giá trung bình trên mét vuông (`M VND/m²`), giá trung bình (`B VND`, tức tỷ đồng), và diện tích trung bình (`m²`). Mỗi phường có nhiều cột màu nằm cạnh nhau ứng với từng loại hình nhà đất đang bật. Khi bật từ 2 loại hình trở lên, biểu đồ vẽ thêm một đường màu đen gọi là **`Overall (Rank)`** nối qua các phường, giúp người xem thấy ngay thứ tự xếp hạng tăng dần hay giảm dần của `MergeSort`. Một quy tắc nhỏ là hệ thống luôn giữ ít nhất 1 loại hình được chọn để biểu đồ không bị trống trơn. Khi cuộn chuột để Zoom ở chế độ cột, màn hình sẽ thay đổi số phường hiển thị từ **4 phường** đến **35 phường**, còn giữ chuột kéo ngang thì sẽ lướt qua hết 167 phường.
 
-Chế độ thứ hai là **Scatter Plot** thể hiện tương quan giữa **Diện tích** ở trục X và **Giá bán tính bằng tỷ đồng** ở trục Y. Mặc định khi mở lên, khung nhìn — hay gọi là `Viewport` — sẽ đặt ở vùng `[0, 300] m²` và `[0, 30] tỷ VNĐ`, là vùng tập trung đa số nhà ở đô thị. Khi người dùng cuộn con lăn chuột để Zoom, tâm phóng to sẽ bám đúng vào vị trí con trỏ chuột theo tỉ lệ tương đối, đồng thời hệ thống khóa biên không âm (`xMin >= 0`, `yMin >= 0`) vì diện tích và giá nhà không thể âm. Một quy tắc quan trọng nữa là khi nhìn ở góc rất rộng chứa hàng chục nghìn điểm, backend sẽ lấy mẫu đều tối đa 450 điểm mỗi series để khung hình giữ được 60 FPS; nhưng ngay khi bạn phóng to vào một khu vực cụ thể, các điểm tin đăng thực tế sẽ hiện ra đầy đủ và chi tiết hơn.
+Chế độ thứ hai là **Scatter Plot**, vẽ từng tin đăng lên mặt phẳng với trục ngang là diện tích (`m²`) và trục dọc là giá bán (`B VND`). Lúc vừa mở, khung nhìn `Viewport` đặt sẵn ở vùng `0 đến 300 m²` và `0 đến 30 B VND` cho dễ xem. Khi cuộn chuột Zoom, biểu đồ phóng to ngay tại chỗ con trỏ chuột đang chỉ, đồng thời chặn không cho diện tích hay giá bị âm. Khi nhìn góc quá rộng có hàng chục nghìn chấm, server sẽ lấy đều tối đa 450 chấm cho mỗi loại hình để kéo thả không bị giật; khi phóng to sâu vào thì hiện ra chi tiết từng tin đăng.
 
-Ngoài ra, cả hai chế độ đều dùng quy tắc chia bước trục thích nghi **1–2–5** trong hàm `niceStep()` của `CanvasRenderer`, giúp các vạch lưới và nhãn số tự động làm tròn đẹp dù bạn đang phóng to ở mức 10 mét vuông hay thu nhỏ ra 10.000 mét vuông.
+Cả hai biểu đồ đều dùng quy tắc chia số **1–2–5** trong hàm `niceStep()` để vạch chia trên trục luôn tròn đẹp ở mọi mức Zoom.
 
-`[Chuyển Slide 5: Kiến trúc hệ thống Hybrid — Java Backend + HTML5 Canvas Frontend]`
+`[Chuyển Slide 5: Sơ đồ cách Java nói chuyện với HTML5 Canvas]`
 
-Về mặt kiến trúc phần mềm, nhóm mình lựa chọn mô hình **Client–Server nhẹ chạy hoàn toàn nội bộ (Zero Dependencies)**.
-- Ở phía **Backend**, toàn bộ phần xử lý dữ liệu, cấu trúc dữ liệu, thuật toán và Design Patterns đều viết bằng **Java thuần**. Thay vì kéo thêm Spring Boot hay Maven nặng nề, nhóm dùng trực tiếp `com.sun.net.httpserver.HttpServer` có sẵn trong JDK để mở một server nhỏ ở cổng `8080`, kèm lớp `SimpleJson` tự viết chỉ khoảng 100 dòng. Nhờ vậy, bất kỳ máy nào cài sẵn Java JDK là biên dịch và chạy được ngay trong 1 câu lệnh, không cần tải bất kỳ thư viện ngoài nào.
-- Ở phía **Frontend**, giao diện nằm trong thư mục `web/` gồm `index.html`, `style.css`, `canvasRenderer.js` và `app.js`, viết hoàn toàn bằng **JavaScript thuần và HTML5 Canvas 2D API**, không dùng Chart.js hay D3.js. Khi người dùng tương tác Zoom, Pan, Lọc hay Undo/Redo, JavaScript gửi request JSON sang Java backend; Java thực thi các thuật toán DSA rồi trả kết quả JSON về cho Canvas vẽ lại.
+Về cách chia hệ thống, nhóm tách làm hai phần rất gọn và không cần cài bất kỳ thư viện ngoài nào:
+- **Phần xử lý chính viết bằng Java thuần:** Nhóm dùng `HttpServer` có sẵn trong bộ JDK để mở server nội bộ ở cổng `8080`, kèm lớp `SimpleJson` tự viết khoảng 100 dòng. Toàn bộ phần đọc CSV, cấu trúc dữ liệu, sắp xếp, tìm kiếm và Undo/Redo đều chạy trong Java.
+- **Phần giao diện nằm trong thư mục `web/`:** Viết bằng HTML, CSS và JavaScript thuần, vẽ trực tiếp lên thẻ `<canvas>` mà không dùng Chart.js hay thư viện nào khác. Mỗi khi người dùng bấm nút, cuộn chuột hay kéo biểu đồ, JavaScript gửi yêu cầu sang Java, Java chạy thuật toán rồi trả số liệu về cho Canvas vẽ lại.
 
 ---
 
-## 1.3. Thiết kế OOP, UML Class Diagrams & 3 Design Patterns (`05:30 – 10:00`)
+## 1.3. Sơ đồ Class (UML) & 3 Design Patterns (`05:30 – 10:00`)
 
-`[Chuyển Slide 6: Sơ đồ UML Class Diagram tổng thể của dự án]`
+`[Chuyển Slide 6: Sơ đồ UML tổng thể của project]`
 
-Để quản lý code rõ ràng và dễ bảo trì cho nhóm 3 người, nhóm chia mã nguồn Java thành 5 package riêng biệt: `dsa`, `algorithm`, `pattern`, `model`, và `server`.
-Nhìn vào sơ đồ Class Diagram tổng thể ở đây, lớp `Main` chỉ có nhiệm vụ khởi chạy `ChartHttpServer`. `ChartHttpServer` giữ một đối tượng trung tâm là `ChartModel` — đây là bộ não lưu mảng `Listing[] sortedByArea`, cây tìm kiếm `BinarySearchTree<WardStat> wardTree`, danh sách `DoublyLinkedList<String> activeSeries`, trạng thái khung nhìn `Viewport`, bộ quản lý lịch sử `CommandManager`, và danh sách các `ChartObserver`. Thiết kế này tách biệt hoàn toàn lớp giao tiếp HTTP khỏi lớp nghiệp vụ dữ liệu.
+Nhóm chia code Java thành 5 thư mục nhỏ là `dsa`, `algorithm`, `pattern`, `model` và `server`. Trên sơ đồ UML này, lớp `Main` chỉ làm một việc là bật `ChartHttpServer`. `ChartHttpServer` giữ đối tượng trung tâm là `ChartModel`. `ChartModel` giữ mảng tin đăng `sortedByArea`, cây tìm phường `wardTree`, danh sách các loại hình đang bật `activeSeries`, khung nhìn `viewport`, bộ quản lý Undo/Redo `CommandManager`, và danh sách `observers`. Chia như vậy giúp phần nhận mạng tách biệt hoàn toàn với phần thuật toán.
 
-`[Chuyển Slide 7: Sơ đồ UML của 3 Design Patterns — Factory, Command, Observer]`
-`[Mở IDE/Editor lần lượt 3 file: ChartMetricFactory.java, ChartCommands.java, ChartObserver.java]`
+`[Chuyển Slide 7: Sơ đồ UML của 3 Design Patterns]`
+`[Mở lần lượt 3 file trong thư mục pattern/: ChartMetricFactory.java, ChartCommands.java, ChartObserver.java]`
 
-Bây giờ mình sẽ mở trực tiếp mã nguồn để trình bày 3 **Design Patterns** mà nhóm áp dụng, và giải thích rõ tại sao mỗi pattern đều giải quyết một vấn đề cụ thể chứ không phải gắn vào cho có.
+Bây giờ mình mở code giải thích 3 **Design Patterns** mà nhóm dùng. Nhóm chỉ dùng đúng những chỗ giúp code ngắn và sạch hơn thật sự.
 
-`[Mở file src/main/java/com/dsa/chart/pattern/ChartMetricFactory.java]`
+`[Mở file ChartMetricFactory.java]`
 
-**Đầu tiên là Factory Pattern** trong lớp `ChartMetricFactory`. Biểu đồ cột của nhóm hỗ trợ 4 chỉ số đo khác nhau: `pricePerM2`, `avgPrice`, `avgArea`, và `count`. Nếu viết theo kiểu thông thường, cả hàm sắp xếp `MergeSort`, hàm tạo JSON, lẫn giao diện đều phải lặp đi lặp lại rất nhiều khối `if-else` kiểm tra chuỗi `metricKey`. Thay vào đó, nhóm định nghĩa interface `MetricStrategy` gồm bốn hàm: `key()`, `label()`, `unit()`, và `extract(WardStat s)`. Lớp `ChartMetricFactory.create(key)` sẽ đóng vai trò nhà máy trả về đúng đối tượng chiến lược tương ứng. Nhờ vậy, khi đưa vào `DataAlgorithms.mergeSortWards()`, thuật toán MergeSort chỉ cần gọi `metric.extract(arr[i])` mà không cần quan tâm đang sắp xếp theo giá hay diện tích. Sau này muốn thêm chỉ số thứ 5, ta chỉ cần thêm đúng 1 nhánh trong Factory mà không phải sửa thuật toán sắp xếp.
+**Mẫu đầu tiên là Factory Pattern** trong file `ChartMetricFactory.java`. Biểu đồ cột có 4 cách tính khác nhau là `count`, `pricePerM2`, `avgPrice` và `avgArea`. Nếu không dùng Factory thì chỗ nào cần lấy số hay lấy đơn vị mình cũng phải viết lại nguyên một đống `if-else`. Ở đây nhóm tạo một interface `MetricStrategy` có 4 hàm ngắn là `key()`, `label()`, `unit()` và `extract(WardStat)`. Khi gọi `ChartMetricFactory.create(key)`, nó sẽ trả ra đúng bộ tính cần dùng. Nhờ vậy, thuật toán `MergeSort` chỉ việc gọi `metric.extract(...)` để so sánh hai phường, không cần biết đang xếp theo giá hay diện tích. Sau này muốn thêm chỉ số thứ 5, chỉ cần thêm đúng một nhánh trong file này là xong.
 
-`[Mở file src/main/java/com/dsa/chart/pattern/ChartCommands.java]`
+`[Mở file ChartCommands.java]`
 
-**Thứ hai là Command Pattern** trong `ChartCommands.java`, dùng để xây dựng tính năng **Undo / Redo** nhiều bước. Mọi thao tác làm thay đổi trạng thái biểu đồ của người dùng đều được đóng gói thành một đối tượng cài đặt interface `ChartCommand` có hai phương thức `execute()` và `undo()`. Cụ thể nhóm có 3 lệnh:
-- `ToggleSeriesCommand` để bật hoặc tắt một loại hình bất động sản.
-- `SetFilterCommand` lưu lại cặp giá trị cũ và mới của metric, tên phường đang lọc và chiều sắp xếp.
-- `SetViewportCommand` lưu lại bản sao `Viewport` trước và sau khi người dùng Zoom hoặc Pan.
+**Mẫu thứ hai là Command Pattern** trong file `ChartCommands.java`, dùng để làm tính năng **Undo và Redo**. Mỗi thao tác của người dùng như bật tắt loại hình (`ToggleSeriesCommand`), đổi bộ lọc (`SetFilterCommand`), hay Zoom/Pan (`SetViewportCommand`) đều được gói thành một đối tượng có hai hàm là `execute()` để chạy và `undo()` để quay lại. Lớp `CommandManager` dùng hai cái `CustomStack` tự viết là `undoStack` và `redoStack`. Lúc chạy một lệnh mới thì đẩy vào `undoStack` và xóa `redoStack`. Lúc bấm Undo thì lấy lệnh trên cùng của `undoStack` ra, gọi hàm `undo()`, rồi đẩy qua `redoStack`. Cách làm này giúp Undo/Redo nhiều bước chạy trong $O(1)$ và rất dễ đọc code.
 
-Lớp `CommandManager` bên trong sử dụng chính hai ngăn xếp `CustomStack<ChartCommand>` tự cài đặt là `undoStack` và `redoStack`. Khi một lệnh chạy, nó được `push` vào `undoStack` và xóa sạch `redoStack`. Khi bấm Undo, ta `pop` khỏi `undoStack`, gọi `cmd.undo()`, rồi `push` sang `redoStack`. Toàn bộ thao tác Undo/Redo đều diễn ra trong $O(1)$ và code cực kỳ gọn gàng.
+`[Mở file ChartObserver.java]`
 
-`[Mở file src/main/java/com/dsa/chart/pattern/ChartObserver.java]`
+**Mẫu thứ ba là Observer Pattern** trong file `ChartObserver.java`. Nhóm muốn có bảng nhật ký ghi lại mọi thao tác trên biểu đồ theo đúng thứ tự thời gian. Thay vì viết code ghi log rải rác khắp nơi, `ChartModel` chỉ giữ một danh sách các `ChartObserver`. Mỗi lần dữ liệu đổi, `ChartModel` gọi hàm `notifyObservers()`. Lớp `AuditLogObserver` nghe thấy thông báo đó sẽ tự ghi giờ và nội dung sự kiện vào hàng đợi `CustomQueue` tối đa 15 dòng để hiện lên giao diện.
 
-**Thứ ba là Observer Pattern** trong `ChartObserver.java`. Nhóm muốn có một bảng nhật ký hoạt động theo thời gian thực để người dùng và giảng viên thấy rõ hệ thống vừa xử lý sự kiện gì khi Zoom, Lọc hay Undo. Thay vì để `ChartModel` tự quản lý giao diện log, `ChartModel` chỉ đóng vai trò **Subject**, giữ một `DoublyLinkedList<ChartObserver>` và gọi `notifyObservers(event, detail)` mỗi khi dữ liệu thay đổi. Lớp `AuditLogObserver` cài đặt `ChartObserver` sẽ lắng nghe thông báo đó và ghi lại dấu thời gian vào một hàng đợi giới hạn 15 phần tử dùng `CustomQueue<String>`. Khi hàng đợi đầy 15 dòng, nó tự `dequeue()` dòng cũ nhất trước khi `enqueue()` dòng mới nhất.
-
-Đó là toàn bộ phần kiến trúc tổng thể và thiết kế hướng đối tượng của nhóm. Tiếp theo, mình xin nhường phần trình bày lại cho bạn `[TÊN TV2]` để đi sâu vào quá trình làm sạch dữ liệu và phân tích chi tiết các cấu trúc dữ liệu, thuật toán Java mà nhóm đã tự cài đặt.
+Đó là xong phần kiến trúc và Design Patterns. Tiếp theo mình mời bạn `[TÊN TV2]` nói về phần làm sạch dữ liệu CSV và giải thích chi tiết code DSA bằng Java.
 
 ---
 
 # PHẦN 2 — THÀNH VIÊN 2 (`10:00 – 20:00` | 10 phút)
 
-## 2.1. Kiểm tra & Làm sạch dữ liệu CSV (`10:00 – 12:00`)
+## 2.1. Kiểm tra & Làm sạch file CSV (`10:00 – 12:00`)
 
-`[Chuyển Slide 8: Quy trình kiểm tra & làm sạch dữ liệu BĐS TP.HCM]`
+`[Chuyển Slide 8: Bảng thống kê 3 lỗi dữ liệu phường mới đã sửa]`
 
 **Thành viên 2:**
-Cảm ơn phần trình bày của `[TÊN TV1]`. Xin chào thầy và các bạn, mình là `[TÊN TV2]`. Phần của mình sẽ tập trung vào hai nội dung chính: cách nhóm xử lý sạch bộ dữ liệu TP.HCM trước khi nạp vào ứng dụng, và chi tiết mã nguồn của 5 cấu trúc dữ liệu cùng 2 thuật toán cốt lõi trong Java.
+Cảm ơn `[TÊN TV1]`. Chào thầy và các bạn, mình là `[TÊN TV2]`. Phần của mình gồm hai ý: cách nhóm sửa sạch file dữ liệu phường mới, và giải thích code của 5 cấu trúc dữ liệu cùng 2 thuật toán trong Java.
 
-Trước khi bắt tay vào vẽ biểu đồ, nhóm mình tiến hành kiểm tra đối chiếu giữa file dữ liệu gốc `data_public.csv` và file đã gắn nhãn phường mới `data_public_new_ward.csv` gồm **51.304 dòng**. Kết quả kiểm tra phát hiện ra 3 lỗi dữ liệu rất đáng chú ý mà nếu bỏ qua sẽ làm sai lệch hoàn toàn biểu đồ:
+Trước khi nạp dữ liệu vào Java, nhóm đối chiếu hai file là `data_public.csv` và `data_public_new_ward.csv` (51.304 dòng) và phát hiện ra 3 lỗi rất dễ làm hỏng biểu đồ:
 
-- **Lỗi thứ nhất là lệch bảng mã Unicode NFC và NFD:** Có tới **411 dòng** thuộc **13 phường** — ví dụ như `An Hội Tây`, `Bảy Hiền`, `Gò Vấp`, `Tân Bình`, `Tân Mỹ`, `Xóm Chiếu` — nhìn bằng mắt thường giống hệt nhau nhưng thực chất tồn tại dưới hai dạng ký tự khác nhau là dấu dựng sẵn và dấu tổ hợp. Điều này làm số phường duy nhất bị phình từ 166 lên 179 và sẽ tách một phường thành hai cột riêng trên biểu đồ. Nhóm đã chuẩn hóa toàn bộ về chuẩn **NFC**.
-- **Lỗi thứ hai là map nhầm phường ở 192 dòng:** Nhiều địa chỉ có tên đường ghi kèm phường khác ở đầu chuỗi, ví dụ `Đường 79, Phường Phước Long B, Phường Long Trường, Quận 9`. Cách map cũ bắt nhầm phường xuất hiện đầu tiên thay vì phường hành chính nằm sát Quận là `Phường Long Trường`. Nhóm đã viết script lấy đúng phân đoạn phường đứng cuối cùng sát Quận để chuẩn hóa lại.
-- **Lỗi thứ ba là 823 dòng có ghi rõ phường cũ nhưng bị bỏ trống cột phường mới:** Đây chủ yếu là các phường cũ đã sáp nhập từ đợt năm 2021 và 2024 như `Phường 12 Quận 4` (333 dòng), `Phường Bình Khánh TP. Thủ Đức` (65 dòng), hay `Phường 13 Gò Vấp` (50 dòng). Nhóm đã đối chiếu theo chuỗi sáp nhập của Nghị quyết 1278 và Nghị quyết 1685 để điền đủ 100% các phường này.
+- **Lỗi 1 là trùng tên phường do gõ dấu Unicode khác nhau:** Có **411 dòng** ở **13 phường** như `An Hội Tây`, `Bảy Hiền`, `Gò Vấp`, `Tân Bình`, `Tân Mỹ`, `Xóm Chiếu` bị tách làm hai chuỗi khác nhau giữa kiểu dấu NFC và NFD. Nhìn mắt thường y hệt nhau nhưng máy tính lại tách thành hai cột riêng trên biểu đồ. Nhóm đã chuyển hết về chuẩn **NFC**.
+- **Lỗi 2 là gắn nhầm phường ở 192 dòng:** Nhiều dòng trong cột `Location` ghi tên đường có dính thêm tên một phường khác ở đằng trước, ví dụ `Đường 79, Phường Phước Long B, Phường Long Trường, Quận 9`. File cũ lấy nhầm phường đứng đầu (`Phước Long B`) thay vì phường thật đứng sát Quận (`Long Trường`). Nhóm sửa lại để luôn lấy tên phường đứng cuối sát Quận.
+- **Lỗi 3 là 823 dòng có ghi rõ phường cũ TP.HCM nhưng cột phường mới bị bỏ trống:** Đa số là các phường đã sáp nhập từ đợt năm 2021 và 2024 như `Phường 12 Quận 4` (333 dòng), `Phường Bình Khánh Thủ Đức` (65 dòng), hay `Phường 13 Gò Vấp` (50 dòng). Nhóm đối chiếu đúng nghị quyết để điền đủ toàn bộ 48 phường thiếu này.
 
-Sau khi lọc bỏ các dòng không có phường hoặc có giá/diện tích không hợp lệ, nhóm xuất ra file gọn `data/hcmc_listings.csv` gồm **49.658 tin đăng sạch** thuộc **167 phường/xã mới** với dung lượng chỉ khoảng 3 MB, giúp Java đọc và lập chỉ mục cực nhanh chỉ trong vài chục mili-giây.
+Cuối cùng, nhóm bỏ các dòng bị thiếu phường hoặc có giá/diện tích bằng 0, bỏ bớt các cột mô tả dài không vẽ lên biểu đồ, thu được file gọn `data/hcmc_listings.csv` gồm **49.658 tin đăng sạch** ở **167 phường mới**, nặng chỉ hơn 3 MB nên Java đọc lên rất nhanh.
 
 ---
 
 ## 2.2. Giải thích Code 4 Cấu trúc dữ liệu: Stack, Queue, DoublyLinkedList & HashTable (`12:00 – 15:00`)
 
-`[Mở thư mục src/main/java/com/dsa/chart/dsa/ trong IDE]`
+`[Mở thư mục src/main/java/com/dsa/chart/dsa/ trên IDE]`
 
-Bây giờ mình sẽ mở trực tiếp mã nguồn trong package `com.dsa.chart.dsa` để giải thích từng cấu trúc dữ liệu mà nhóm tự cài đặt từ đầu.
+Bây giờ mình mở từng file trong package `dsa` để giải thích cách nhóm tự cài đặt.
 
 `[Mở file CustomStack.java và CustomQueue.java]`
 
-Đầu tiên là hai cấu trúc tuyến tính cơ bản từ tuần 4 là **`CustomStack<T>`** và **`CustomQueue<T>`**.
-- Với `CustomStack<T>`, nhóm cài đặt bằng danh sách liên kết đơn với con trỏ `top` và biến `size`. Khi gọi `push(item)`, ta tạo một `Node` mới trỏ `next` về `top` cũ rồi cập nhật `top`. Khi gọi `pop()`, ta lấy dữ liệu ở `top` và dời `top = top.next`. Nhờ dùng danh sách liên kết, cả `push`, `pop` và `peek` đều đạt chuẩn $O(1)$ tuyệt đối và không lo tràn mảng khi người dùng thao tác Undo/Redo liên tục.
-- Tương tự, `CustomQueue<T>` duy trì hai con trỏ `head` và `tail`. Hàm `enqueue(item)` nối node mới vào sau `tail`, còn `dequeue()` tách node ở `head` ra — cả hai đều chạy trong $O(1)$. Cấu trúc này phục vụ trực tiếp cho `AuditLogObserver` để lưu 15 sự kiện gần nhất theo đúng cơ chế vào trước ra trước (FIFO).
+Đầu tiên là **`CustomStack`** và **`CustomQueue`**.
+- `CustomStack` được viết bằng danh sách liên kết đơn, có con trỏ `top` chỉ vào phần tử trên cùng. Khi `push` thì gắn node mới lên đầu `top`, khi `pop` thì lấy dữ liệu ở `top` rồi dời `top` xuống node tiếp theo. Cả `push`, `pop`, `peek` đều mất $O(1)$ và không sợ đầy mảng khi người dùng bấm Undo/Redo nhiều lần.
+- `CustomQueue` dùng hai con trỏ `head` ở đầu và `tail` ở cuối. Khi `enqueue` thì nối node mới vào sau `tail`, khi `dequeue` thì lấy node ở `head` ra, cả hai đều chạy trong $O(1)$. Hàng đợi này dùng trong `AuditLogObserver` để giữ 15 dòng log mới nhất: cứ đủ 15 dòng thì bỏ dòng cũ nhất ở đầu rồi thêm dòng mới ở cuối.
 
 `[Mở file DoublyLinkedList.java]`
 
-Tiếp theo là **`DoublyLinkedList<T>`** thuộc kiến thức tuần 5. Mỗi `Node` có hai liên kết `prev` và `next`, lớp cũng cài đặt `Iterable<T>` để có thể duyệt sạch sẽ bằng vòng lặp `for-each`. Một điểm tối ưu nhỏ nhóm viết trong hàm `nodeAt(index)` là nếu `index < size / 2` thì duyệt từ `head`, ngược lại thì duyệt ngược từ `tail`, giúp giảm một nửa số bước nhảy trung bình. Trong dự án, `DoublyLinkedList` được dùng để quản lý danh sách `activeSeries` (các loại hình BĐS đang bật) và danh sách `observers` trong `ChartModel`.
+Thứ ba là **`DoublyLinkedList`**, mỗi node có hai liên kết `prev` và `next` để đi xuôi và đi ngược được. Nhóm cài thêm `Iterable` để các file khác dùng vòng lặp `for-each` cho gọn. Trong hàm `nodeAt(index)`, nếu vị trí cần tìm nằm ở nửa đầu thì chạy từ `head`, còn nằm ở nửa sau thì chạy ngược từ `tail` để bớt nửa số bước đi. Danh sách này lưu các loại hình nhà đất đang bật (`activeSeries`) và danh sách các `observers`.
 
-`[Mở file CustomHashTable.java, cuộn tới các hàm indexFor(), put(), get(), và resize()]`
+`[Mở file CustomHashTable.java, cuộn tới indexFor(), put(), get() và resize()]`
 
-Cấu trúc thứ tư — và cũng là cấu trúc chịu tải lớn nhất khi tổng hợp biểu đồ cột — là **`CustomHashTable<K, V>`** thuộc kiến thức tuần 10.
-Nhóm cài đặt bảng băm theo phương pháp **Separate Chaining** (nối kết chuỗi): bên trong có một mảng `Entry<K, V>[] buckets`, mỗi phần tử trong mảng là đầu của một danh sách liên kết chứa các cặp khóa–giá trị có cùng chỉ số băm.
-- Hàm `indexFor(key, capacity)` tính chỉ số bucket bằng công thức `(key.hashCode() & 0x7fffffff) % capacity`. Phép toán bit `& 0x7fffffff` rất quan trọng vì `hashCode()` trong Java có thể trả về số âm; dùng mặt nạ bit này sẽ đảm bảo chỉ số luôn không âm trước khi chia lấy dư.
-- Trong hàm `put(key, value)`, trước khi chèn ta kiểm tra hệ số tải **Load Factor**: nếu `(size + 1.0) / buckets.length > 0.75`, bảng băm sẽ tự gọi `resize()` để nhân đôi kích thước mảng bucket và băm lại (rehash) toàn bộ phần tử, giữ cho độ dài chuỗi va chạm luôn rất ngắn.
-- Trong `ChartModel.queryBarData()`, khi cần gom nhóm gần 50.000 tin đăng theo 167 phường mới và từng loại hình BĐS, ta chỉ cần duyệt một lượt qua mảng tin đăng, mỗi tin gọi `overall.get(item.ward)` để cộng dồn `count`, `sumPrice`, `sumArea`, `sumPricePerM2` trong thời gian trung bình $O(1)$. Nếu không có Hash Table mà đi dò tìm tuyến tính tên phường trong mảng, mỗi lần đổi bộ lọc sẽ tốn tới hơn 8 triệu phép so sánh chuỗi.
+Thứ tư là **`CustomHashTable`**, đây là cấu trúc quan trọng nhất khi tổng hợp dữ liệu cho biểu đồ cột.
+Nhóm cài theo kiểu **Separate Chaining**: bên trong là mảng các ngăn `buckets`, mỗi ngăn là một danh sách liên kết nhỏ chứa các cặp khóa–giá trị bị trùng vị trí băm.
+- Hàm `indexFor` tính vị trí bằng công thức `(key.hashCode() & 0x7fffffff) % capacity`. Nhóm phải thêm `& 0x7fffffff` để xóa dấu âm vì `hashCode()` trong Java có thể ra số âm, nếu chia lấy dư trực tiếp sẽ bị lỗi chỉ số mảng âm.
+- Trong hàm `put`, mỗi khi số phần tử vượt quá 75% số ngăn (tức là Load Factor > 0.75), hàm `resize()` tự động nhân đôi kích thước mảng và xếp lại toàn bộ phần tử để tránh bị kẹt quá nhiều phần tử vào cùng một ngăn.
+- Nhờ `CustomHashTable`, khi cần gom gần 50.000 tin đăng vào 167 phường trong `ChartModel.queryBarData()`, mình chỉ cần duyệt đúng một vòng qua mảng, mỗi tin gọi `overall.get(item.ward)` mất $O(1)$ trung bình để cộng dồn số tin, tổng giá và tổng diện tích. Nếu không dùng bảng băm mà đi dò từng phường trong mảng bình thường thì sẽ tốn hơn 8 triệu phép so sánh chuỗi cho mỗi lần lọc.
 
 ---
 
 ## 2.3. Giải thích Code Binary Search Tree (`15:00 – 17:30`)
 
-`[Mở file BinarySearchTree.java, chỉ vào insertRec(), search() và inOrderFilter()]`
+`[Mở file BinarySearchTree.java, chỉ vào insertRec(), search() và searchContains()]`
 
-Cấu trúc dữ liệu thứ năm là **`BinarySearchTree<V>`** thuộc kiến thức tuần 8, được dùng để đánh chỉ mục toàn bộ 167 phường/xã mới của TP.HCM cho tính năng tìm kiếm và gợi ý phường trực tiếp trên thanh sidebar.
+Cấu trúc thứ năm là **`BinarySearchTree`** dùng để lưu danh sách 167 phường cho ô tìm kiếm bên trái màn hình.
 
-Mỗi `Node` trong cây lưu khóa `key` là tên phường, giá trị `value` là đối tượng `WardStat`, cùng hai nhánh con `left` và `right`.
-- Khi khởi động ứng dụng, sau khi `CustomHashTable` tổng hợp xong 167 phường, `ChartModel` duyệt qua các khóa và chèn vào `wardTree` bằng `insert(key, value)`. Hàm đệ quy `insertRec` so sánh tên phường không phân biệt hoa thường bằng `compareToIgnoreCase`: nhỏ hơn thì rẽ trái, lớn hơn thì rẽ phải, bằng nhau thì cập nhật giá trị.
-- Hàm `search(key)` dùng vòng lặp đi từ `root` xuống lá để tìm chính xác một phường trong độ phức tạp trung bình $O(\log w)$.
-- Đặc biệt, để làm chức năng gợi ý (autocomplete) khi người dùng gõ vài ký tự như `"Sài"` hay `"Thảo"`, nhóm viết hàm `searchContains(query, limit)` sử dụng phép duyệt trung thứ tự **In-order Traversal** (`left -> root -> right`). Ưu điểm rất hay của duyệt In-order trên BST là danh sách các phường khớp từ khóa trả về cho người dùng **tự động được sắp xếp theo đúng thứ tự bảng chữ cái A–Z** mà không cần tốn thêm bước sắp xếp nào nữa.
+Mỗi node giữ khóa là tên phường và giá trị là thống kê `WardStat` của phường đó.
+- Lúc mở chương trình, sau khi bảng băm gom xong 167 phường, `ChartModel` chèn hết vào cây bằng hàm `insert()`. Nhóm so sánh tên phường bằng `compareToIgnoreCase` để không phân biệt chữ hoa chữ thường: nhỏ hơn thì đi nhánh trái, lớn hơn thì đi nhánh phải.
+- Hàm `search(key)` tìm đúng một phường bằng vòng lặp đi từ gốc xuống, trung bình chỉ mất $O(\log w)$.
+- Để làm ô gợi ý khi người dùng gõ vài chữ như `"Sài"` hay `"Thảo"`, nhóm viết hàm `searchContains(query, limit)` duyệt cây theo thứ tự **In-order** (trái → gốc → phải). Cái hay của duyệt In-order trên BST là các phường tìm ra sẽ **tự động xếp sẵn theo thứ tự bảng chữ cái A đến Z**, không cần phải viết thêm bước sắp xếp nữa.
 
 ---
 
-## 2.4. Giải thích Code Thuật toán MergeSort & Binary Search (`17:30 – 20:00`)
+## 2.4. Giải thích Code MergeSort & Binary Search (`17:30 – 20:00`)
 
 `[Mở file src/main/java/com/dsa/chart/algorithm/DataAlgorithms.java]`
 
-Cuối cùng trong phần của mình là hai thuật toán nền tảng nằm trong lớp `DataAlgorithms.java`: **MergeSort** và **Binary Search**.
+Cuối phần của mình là hai thuật toán nằm gọn trong file `DataAlgorithms.java`: **MergeSort** và **Binary Search**.
 
-`[Cuộn tới hàm mergeSortByArea() và mergeSortWards()]`
+`[Chỉ vào mergeSortByArea() và mergeSortWards()]`
 
-Trước hết là thuật toán sắp xếp nâng cao **MergeSort** theo kỹ thuật chia để trị (Divide and Conquer). Nhóm cài đặt hai phiên bản:
-1. `mergeSortByArea(Listing[] arr, int left, int right)`: chạy một lần duy nhất lúc nạp file CSV để sắp xếp toàn bộ **49.658 tin đăng** theo diện tích tăng dần.
-2. `mergeSortWards(WardStat[] arr, int left, int right, MetricStrategy metric, boolean desc)`: chạy mỗi khi người dùng đổi chỉ số thống kê hoặc đổi chiều tăng/giảm ở chế độ Grouped Bar Chart để xếp hạng 167 phường.
+Đầu tiên là **MergeSort** chia để trị. Nhóm viết hai hàm giống nhau về cách chạy:
+1. `mergeSortByArea`: chạy một lần lúc khởi động để xếp toàn bộ **49.658 tin đăng** theo diện tích từ nhỏ đến lớn.
+2. `mergeSortWards`: chạy mỗi khi người dùng đổi chỉ số hoặc đổi chiều xếp hạng ở biểu đồ cột để xếp 167 phường.
 
-Cơ chế của MergeSort rất rõ ràng: ta tìm điểm giữa `mid = left + (right - left) / 2` (cách viết này tránh tràn số nguyên so với `(left + right) / 2`), đệ quy sắp xếp nửa trái và nửa phải, rồi trộn hai nửa đã có thứ tự vào mảng tạm `temp` trong thời gian tuyến tính trước khi chép ngược về mảng gốc. Lý do nhóm chọn **MergeSort** thay vì QuickSort hay BubbleSort là vì:
-- Với gần 50.000 tin đăng, các thuật toán $O(n^2)$ như BubbleSort hay InsertionSort sẽ mất vài giây, còn MergeSort đảm bảo $O(n \log n)$ ở **mọi trường hợp kể cả trường hợp xấu nhất**.
-- Trong dữ liệu bất động sản có rất nhiều tin trùng diện tích (ví dụ hàng nghìn căn đều 50 m² hay 100 m²); MergeSort có tính chất **ổn định (stable)** và không bị suy biến về $O(n^2)$ như QuickSort cơ bản khi gặp nhiều giá trị trùng lặp.
+Cách chạy của MergeSort là chia mảng làm hai nửa ở giữa `mid = left + (right - left) / 2`, gọi đệ quy xếp từng nửa rồi trộn hai nửa đã xếp vào mảng tạm `temp`. Tại sao nhóm chọn **MergeSort** thay vì QuickSort dù MergeSort tốn thêm mảng tạm $O(n)$? Vì trong dữ liệu nhà đất có rất nhiều căn trùng diện tích như 50 m², 80 m², 100 m². QuickSort cơ bản gặp nhiều số trùng dễ bị chậm về $O(n^2)$, còn MergeSort luôn giữ chắc $O(n \log n)$ ở mọi trường hợp và giữ nguyên thứ tự gốc khi hai phường bằng điểm nhau.
 
-`[Cuộn tới hàm lowerBoundArea() và upperBoundArea()]`
+`[Chỉ vào lowerBoundArea() và upperBoundArea()]`
 
-Thuật toán thứ hai là **Binary Search** gồm hai hàm `lowerBoundArea` và `upperBoundArea`, hoạt động trực tiếp trên mảng `sortedByArea` đã được MergeSort sắp sẵn lúc khởi động.
-Hãy tưởng tượng người dùng đang xem Scatter Plot và phóng to vào các căn nhà có diện tích từ `40 m²` đến `120 m²`. Thay vì duyệt qua toàn bộ 49.658 dòng từ đầu đến cuối mỗi khi con lăn chuột nhúc nhích, `ChartModel.queryScatterData()` gọi:
-- `lo = lowerBoundArea(sortedByArea, xMin)` để tìm đúng chỉ số đầu tiên có `area >= 40`.
-- `hi = upperBoundArea(sortedByArea, xMax)` để tìm đúng chỉ số đầu tiên có `area > 120`.
+Thuật toán thứ hai là **Binary Search** gồm hai hàm `lowerBoundArea` và `upperBoundArea`, chạy trên mảng `sortedByArea` đã xếp sẵn từ lúc mở máy.
+Khi người dùng chuyển sang Scatter Plot và phóng to vào những căn nhà từ `40 m²` đến `120 m²`, thay vì duyệt hết gần 50.000 dòng từ đầu đến cuối, `ChartModel` gọi:
+- `lowerBoundArea(sortedByArea, 40)` để nhảy tới đúng vị trí đầu tiên có diện tích lớn hơn hoặc bằng 40.
+- `upperBoundArea(sortedByArea, 120)` để nhảy tới vị trí đầu tiên có diện tích lớn hơn 120.
 
-Mỗi hàm Binary Search chia đôi không gian tìm kiếm ở mỗi bước, nên với 49.658 phần tử chỉ cần tối đa khoảng **16 phép so sánh** là tìm ra ngay lát cắt `[lo, hi)`. Sau đó vòng lặp chỉ cần duyệt đúng trong khoảng `[lo, hi)` này để kiểm tra giá tiền và loại hình BĐS. Nhờ đó, thao tác Zoom và Pan trên Scatter Plot phản hồi chỉ trong vài mili-giây.
+Mỗi lần tìm nhị phân chia đôi mảng nên với 49.658 dòng chỉ cần tối đa **16 bước so sánh** là cắt ra đúng đoạn `[lo, hi)`. Nhờ bỏ qua hết các tin nằm ngoài khung nhìn, thao tác phóng to và kéo thả trên Scatter Plot chạy rất nhanh.
 
-Vừa rồi là toàn bộ phần cài đặt dữ liệu và thuật toán phía Backend Java. Sau đây, mình xin mời bạn `[TÊN TV3]` tiến hành **Live Demo** trực tiếp trên ứng dụng, đồng thời phân tích độ phức tạp Big-O và tổng kết dự án.
+Đó là toàn bộ phần thuật toán Java. Mình mời bạn `[TÊN TV3]` mở chương trình chạy **Live Demo** và tổng kết phần đánh giá nhé.
 
 ---
 
 # PHẦN 3 — THÀNH VIÊN 3 (`20:00 – 30:00` | 10 phút)
 
-## 3.1. Live Demo ứng dụng Interactive Chart (`20:00 – 25:30`)
+## 3.1. Live Demo trên trình duyệt Safari (`20:00 – 25:30`)
 
-`[Chuyển sang cửa sổ Terminal tại thư mục dsa-interactive-chart]`
+`[Mở Terminal ở thư mục dsa-interactive-chart]`
 
 **Thành viên 3:**
-Cảm ơn `[TÊN TV2]`. Xin chào thầy và các bạn, mình là `[TÊN TV3]`. Bây giờ mình sẽ chạy trực tiếp ứng dụng từ dòng lệnh để minh họa toàn bộ các tính năng tương tác và xem các cấu trúc dữ liệu Java vừa trình bày hoạt động thực tế ra sao.
+Cảm ơn `[TÊN TV2]`. Chào thầy và các bạn, mình là `[TÊN TV3]`. Bây giờ mình sẽ chạy thử chương trình thật và bấm thử toàn bộ các chức năng trên trình duyệt.
 
-`[Gõ lệnh ./run.sh trong Terminal và nhấn Enter; chỉ vào dòng log "Loaded 49658 listings across 167 wards (MergeSort: ~8 ms)"]`
+`[Gõ lệnh ./run.sh trong Terminal, nhấn Enter và chỉ vào dòng log "Loaded 49658 listings across 167 wards (MergeSort: ~8 ms)"]`
 
-Như thầy và các bạn thấy trên màn hình Terminal, chỉ cần một lệnh `./run.sh`, hệ thống tự biên dịch toàn bộ file Java bằng `javac` và khởi chạy server mà không cần bất kỳ thư viện ngoài nào. Ngay dòng đầu tiên in ra: hệ thống đã nạp xong **49.658 tin đăng** thuộc **167 phường mới** và chạy xong thuật toán **MergeSort** sắp xếp gần 50.000 đối tượng theo diện tích chỉ trong khoảng **8 đến 9 mili-giây**.
+Chỉ cần gõ đúng một lệnh `./run.sh`, máy tự biên dịch hết code Java và bật server ở cổng `8080`. Dòng thông báo hiện ra ngay lập tức: đã nạp xong **49.658 tin đăng** ở **167 phường mới**, và chạy `MergeSort` xếp gần 50.000 dòng theo diện tích chỉ mất khoảng **8 mili-giây**.
 
-`[Mở trình duyệt Chrome/Safari tại địa chỉ http://localhost:8080 ở chế độ toàn màn hình]`
+`[Mở Safari tại http://localhost:8080 toàn màn hình]`
 
-Đây là giao diện chính của ứng dụng **HCMC Real Estate — Interactive Chart**. Nhóm thiết kế giao diện phẳng, nền trắng kiểu công cụ phân tích dữ liệu (giống Matplotlib / Google Charts) với khung trục có vạch chia rõ ràng để dễ đọc khi thuyết trình. Trên thanh công cụ trên cùng có nút chuyển 2 chế độ **Bar Chart** và **Scatter Plot**, cụm nút **Zoom In (+) / Zoom Out (−) / Reset**, nút **Undo / Redo**, **Data Table / Log** và **Export PNG**. Bên trái là danh sách checkbox **Multiple Series**, chọn chỉ số xếp hạng, ô tìm phường dùng **Binary Search Tree**, và khung **Java DSA Benchmark** hiển thị thời gian chạy thực tế của thuật toán Java sau mỗi thao tác.
+Đây là giao diện chính **HCMC Real Estate Chart**. Toàn bộ đơn vị và nhãn đều hiển thị bằng tiếng Anh rõ ràng như `listings`, `M VND/m²`, `B VND` và `m²`. Trên thanh trên cùng có nút chuyển **Grouped Bar** và **Scatter Plot**, cụm nút Zoom `- / Reset / +`, **Undo / Redo**, **Table & Log** và **Export PNG**. Bên trái có danh sách các loại hình nhà đất, chọn chỉ số xếp hạng, ô tìm phường bằng BST, và khung **Java DSA Engine** ở góc dưới hiện thời gian chạy thật của Java sau mỗi lần bấm.
 
-**Đầu tiên, mình demo chế độ Bar Chart (So sánh các phường mới):**
-`[Chỉ chuột vào biểu đồ cột đang hiện 3 series: Nhà riêng (xanh lam), Căn hộ chung cư (cam), Đất (xanh lá)]`
-Mặc định khi vừa mở, biểu đồ đang xếp hạng theo **Listing Count** (Số lượng tin đăng) với 3 loại hình lớn nhất là **Nhà riêng** màu xanh lam, **Căn hộ chung cư** màu cam và **Đất** màu xanh lá. Các bạn thấy chiều cao các cột rất cân đối từ `Long Trường`, `Tân Hưng`, `Tăng Nhơn Phú` cho đến `Hiệp Bình`.
-`[Rê chuột qua 2–3 cột phường đầu tiên để hiện số trên đầu cột và hộp Tooltip chi tiết]`
-Khi mình rê chuột vào bất kỳ phường nào, cột đó nổi sáng lên, hiện giá trị trực tiếp trên đầu cột và hộp Tooltip hiện ngay tổng số tin đăng cùng con số chi tiết của từng loại hình đang bật.
+**Đầu tiên, mình thử chế độ Grouped Bar:**
+`[Chỉ vào biểu đồ cột đang hiện 3 màu xanh dương (Townhouse), cam (Apartment), xanh lá (Land) cùng đường đen Overall (Rank)]`
+Mặc định lúc vừa mở, biểu đồ đang xếp theo **Listing Count** (số tin đăng) cho 3 loại hình lớn nhất là `Townhouse` màu xanh dương, `Apartment` màu cam và `Land` màu xanh lá. Các bạn để ý đường màu đen **`Overall (Rank)`** nối trên đầu các cột: nó đi dốc xuống đều từ `Long Trường`, `Tân Hưng`, `Tăng Nhơn Phú` cho tới `Hiệp Bình`, cho thấy `MergeSort` đang xếp giảm dần theo tổng số tin của từng phường, còn các cột màu bên dưới cho thấy tỷ trọng từng loại nhà.
 
-`[Click chọn thêm "Kho, nhà xưởng" và tắt "Đất" ở mục Property types bên trái]`
-Bây giờ mình thử bật thêm series **Kho, nhà xưởng** và tắt **Đất** — lập tức các nhóm cột và bảng chú thích (legend) ở góc trên bên phải biểu đồ tự cập nhật theo đúng 3 series mới. Nếu mình thử tắt đến series cuối cùng, hệ thống sẽ giữ lại 1 series để tránh biểu đồ rơi vào trạng thái trống.
+`[Rê chuột qua 2–3 phường đầu tiên để hiện số trên đầu cột và khung Tooltip nền tối]`
+Khi rê chuột vào một phường, giá trị hiện lên ngay trên đầu cột và khung Tooltip hiện đầy đủ số tin tổng cũng như từng loại hình.
 
-`[Đổi dropdown Ranking metric từ "Listing Count (tin)" sang "Avg Price / m² (Triệu/m²)", rồi đổi nút "Order: High to low" sang "Low to high" và chuyển lại "Listing Count"]`
-Tiếp theo, mình đổi chỉ số từ `Listing Count` sang **`Avg Price / m²`** — lúc này `ChartMetricFactory` trả về chiến lược `pricePerM2` và `MergeSort` xếp hạng lại toàn bộ 166 phường chỉ trong khoảng **10 đến 13 mili-giây**. Tiện đây các bạn cũng thấy ngay một điểm thực tế rất thú vị của dữ liệu cào thô: ở `Bà Điểm` có vài tin đăng bị người bán gõ thừa số 0 ở giá khiến cột bị kéo vọt lên. Đó cũng là lý do nhóm chọn `Listing Count` làm chỉ số mặc định lúc mở app để biểu đồ dễ nhìn ngay từ đầu, còn phần dữ liệu giá thô vẫn giữ nguyên trung thực để phân tích trong mục Hạn chế. Bây giờ mình chuyển lại `Listing Count` và thử đổi chiều `High to low` sang `Low to high`.
+`[Tick thêm "Warehouse" màu tím và bỏ tick "Land" màu xanh lá]`
+Bây giờ mình bật thêm `Warehouse` (kho xưởng) và tắt `Land` đi. Biểu đồ và chú thích màu góc phải trên cập nhật ngay theo 3 nhóm mới. Nếu mình tắt hết còn đúng 1 nhóm cuối cùng thì hệ thống sẽ giữ lại nhóm đó để biểu đồ không bị trống.
 
-`[Cuộn con lăn chuột lên/xuống trên biểu đồ cột để Zoom In còn ~6 phường, rồi Zoom Out ra ~25 phường; sau đó giữ chuột kéo ngang sang trái/phải để Pan]`
-Bây giờ mình thao tác **Zoom In / Zoom Out** bằng con lăn chuột: số lượng phường hiển thị co lại còn 6 phường để đọc rõ từng cột, hoặc mở rộng ra 25–30 phường để nhìn phân bố rộng hơn. Giữ chuột trái và kéo ngang, mình có thể **Pan** mượt mà lướt qua toàn bộ danh sách 167 phường; nhãn phía dưới trục ngang cập nhật liên tục thứ tự các phường đang xem.
+`[Đổi dropdown từ "Listing Count" sang "Average Price / m² (M VND/m²)", chỉ nhanh vào cột Bà Điểm cao vọt lên, rồi đổi lại "Listing Count" và thử nút "Order: High to Low" -> "Low to High"]`
+Tiếp theo, mình đổi chỉ số sang **`Average Price / m²`**. Lúc này `ChartMetricFactory` đổi sang cách tính giá trên mét vuông và `MergeSort` xếp lại hết các phường chỉ trong khoảng 10 đến 15 mili-giây. Ở đây các bạn thấy có một chi tiết thật của dữ liệu ngoài đời: tại `Bà Điểm` có vài tin bị người đăng gõ nhầm đơn vị giá quá cao làm kéo cột lên, vì vậy nhóm để mặc định lúc mở là `Listing Count` cho dễ nhìn, còn số liệu giá gốc vẫn giữ nguyên để ghi nhận trung thực trong báo cáo. Mình chuyển lại `Listing Count` và bấm nút `Order` để đảo chiều từ thấp lên cao rồi đảo lại.
 
-**Thứ hai, mình chuyển sang chế độ Scatter Plot (Diện tích vs. Giá bán):**
-`[Bấm nút "Scatter Plot" trên thanh điều hướng giữa phía trên]`
-Ở chế độ này, mỗi chấm màu là một tin đăng bất động sản: trục ngang là diện tích tính bằng mét vuông, trục dọc là giá bán tính bằng tỷ đồng. Nhìn qua thôi là thấy ngay đặc trưng thị trường TP.HCM: các chấm màu cam của **Căn hộ chung cư** tụ dày ở khoảng `55–85 m²`, giá `2.5–6 tỷ`; chấm xanh lam **Nhà riêng** dốc cao theo diện tích; còn chấm xanh lá của **Đất** trải dài sang các lô diện tích lớn hơn.
-`[Rê chuột vào một vài điểm dữ liệu để hiện đường gióng Crosshair, vòng sáng bao quanh điểm và hộp Tooltip]`
-Khi di chuột trên Canvas, đường gióng **Crosshair** bám theo con trỏ, tự bắt điểm gần nhất trong bán kính 14 pixel với vòng sáng làm nổi bật điểm đó và hiện đầy đủ tên phường, diện tích, giá bán và đơn giá trên mét vuông.
+`[Cuộn con lăn chuột Zoom In còn 6 phường, Zoom Out ra 24 phường, rồi giữ chuột kéo ngang sang phải để Pan]`
+Bây giờ mình cuộn chuột để **Zoom In** vào còn 6 phường cho dễ đọc số, rồi **Zoom Out** ra hơn 20 phường để xem tổng thể. Giữ chuột trái kéo ngang, mình có thể **Pan** lướt qua hết 166 phường một cách rất mượt.
 
-`[Đưa chuột vào vùng khoảng 80 m² và 6 tỷ, cuộn con lăn chuột phóng to sâu vào vùng 40–120 m² x 2–10 tỷ, sau đó giữ chuột kéo Pan qua phải]`
-Bây giờ mình đặt con trỏ chuột ở vùng khoảng `80 m²`, `6 tỷ` rồi cuộn chuột **Zoom In** vào sâu. Các bạn nhìn vào mục **Java DSA runtime** ở góc dưới bên trái: từ gần 50.000 dòng ban đầu, thuật toán **Binary Search** (`lowerBoundArea` / `upperBoundArea`) đã cắt lát nhanh xuống đúng vùng diện tích đang nhìn và thời gian truy vấn chỉ còn khoảng **2 đến 3 mili-giây**.
+**Thứ hai, mình chuyển sang chế độ Scatter Plot:**
+`[Bấm nút "Scatter Plot" ở giữa thanh trên cùng]`
+Mỗi chấm màu ở đây là một tin đăng: trục ngang là diện tích (`m²`), trục dọc là giá (`B VND`). Nhìn là thấy ngay bức tranh nhà đất TP.HCM: các chấm cam **Apartment** gom dày quanh mức `55–85 m²`, giá `2.5–6 B VND`; chấm xanh dương **Townhouse** lên dốc theo diện tích; còn chấm xanh lá **Land** trải dài sang các miếng đất lớn hơn.
 
-**Thứ ba, mình demo tìm kiếm phường bằng Binary Search Tree, Undo/Redo, Bảng dữ liệu và Export PNG:**
-`[Gõ "Sài" vào ô "Search 167 wards..." -> hiện gợi ý "Sài Gòn" -> click chọn "Sài Gòn"]`
-Mình gõ chữ `"Sài"` vào ô tìm kiếm phường — Java duyệt In-order trên `BinarySearchTree` và trả ngay gợi ý `Sài Gòn` kèm số tin đăng. Khi chọn `Sài Gòn`, toàn bộ Scatter Plot lọc tức thì chỉ còn các tin đăng tại Phường Sài Gòn.
-`[Bấm nút "All" bên cạnh ô tìm kiếm để bỏ lọc phường]`
+`[Rê chuột trên vùng chấm để hiện đường gióng Crosshair, 2 nhãn tọa độ đen chạy theo 2 trục, vòng sáng quanh điểm và Tooltip]`
+Khi rê chuột, hai nhãn màu đen chạy dọc theo trục X và trục Y báo đúng tọa độ diện tích và giá, đồng thời tự bắt vào chấm gần nhất để hiện tên phường, diện tích, giá bán và đơn giá trên mét vuông.
 
-`[Bấm nút "Undo" 2–3 lần liên tiếp trên thanh trên cùng, sau đó bấm nút "Redo" 1–2 lần]`
-Tiếp theo mình bấm nút **Undo**: trạng thái bộ lọc phường và góc nhìn Zoom trước đó được khôi phục chính xác nhờ `CommandManager` và `undoStack`. Bấm **Redo**, hệ thống lấy lại lệnh từ `redoStack` và áp dụng lại ngay.
+`[Đưa chuột tới vùng ~80 m², 5 B VND rồi cuộn chuột Zoom In sâu vào vùng 40–120 m² x 2–10 B VND, sau đó kéo Pan]`
+Mình đặt chuột quanh `80 m²` và cuộn **Zoom In** vào sâu. Nhìn sang khung **Java DSA Engine** bên dưới góc trái: nhờ **Binary Search**, Java cắt nhanh xuống đúng lát cắt diện tích đang xem và thời gian xử lý chỉ còn vài mili-giây.
 
-`[Bấm nút "Table & Log" trên thanh trên cùng -> xem tab "Ranked Ward Table", sau đó chuyển sang tab "Observer Event Log"]`
-Ở khung dữ liệu phía dưới, tab đầu tiên hiển thị Top 30 phường đã xếp hạng bằng **MergeSort** với đầy đủ cột số liệu căn phải gọn gàng. Chuyển sang tab thứ hai là **Observer Event Log** — dữ liệu lấy trực tiếp từ hàng đợi `CustomQueue` trong `AuditLogObserver`, ghi lại đầy đủ lịch sử từng thao tác `SERIES`, `FILTER`, `VIEWPORT`, `UNDO`, `REDO` kèm giờ phút giây thực tế.
+**Thứ ba, mình thử tìm phường BST, Undo/Redo, Bảng dữ liệu và Export PNG:**
+`[Gõ "Sài" vào ô "Search 167 wards..." -> chọn "Sài Gòn" -> bấm "All" để bỏ lọc]`
+Gõ chữ `"Sài"`, cây **Binary Search Tree** trả ngay gợi ý `Sài Gòn`. Bấm chọn thì biểu đồ lọc chỉ còn tin ở Phường Sài Gòn. Bấm `All` để hiện lại tất cả.
 
-`[Bấm nút "Export PNG" màu xanh dương ở góc trên bên phải để tải ảnh biểu đồ về máy]`
-Cuối cùng, bấm **Export PNG** sẽ xuất ngay khung hình Canvas hiện tại ra file ảnh `.png` sắc nét.
+`[Bấm nút "Undo" 2 lần, rồi bấm "Redo" 1 lần]`
+Bấm **Undo**, bộ lọc phường và góc nhìn trước đó quay lại ngay nhờ 2 cái `CustomStack` trong `CommandManager`. Bấm **Redo** thì áp dụng lại.
 
----
+`[Bấm nút "Table & Log" -> xem tab "Ranked Ward Table", rồi bấm sang tab "Observer Event Log"]`
+Mở **Table & Log** ở phía dưới, tab đầu tiên là bảng Top 30 phường đã xếp bằng `MergeSort`. Tab thứ hai là **Observer Event Log** lấy từ `CustomQueue` trong `AuditLogObserver`, ghi lại đủ các bước vừa thao tác theo giờ thực tế.
 
-## 3.2. Phân tích Độ phức tạp Big-O & Đánh giá hiệu năng (`25:30 – 28:00`)
-
-`[Chuyển Slide 9: Bảng tổng hợp Time & Space Complexity (Big-O) và kết quả Benchmark thực tế]`
-
-Sau phần demo, mình xin tóm tắt nhanh độ phức tạp tính toán của toàn bộ hệ thống với $n = 49.658$ tin đăng, $w = 167$ phường và $k$ là số tin đăng nằm trong khung Zoom hiện tại:
-
-- Lúc khởi động, nạp CSV, lập bảng băm, dựng BST và chạy **MergeSort** sắp xếp mảng theo diện tích có độ phức tạp thời gian là $O(n \log n)$ và bộ nhớ $O(n + w)$. Thực tế đo trên máy mất **8.1 mili-giây** cho bước MergeSort.
-- Ở chế độ **Grouped Bar Chart**, mỗi truy vấn duyệt qua mảng dữ liệu cộng dồn vào `CustomHashTable` tốn $O(n)$ trung bình, rồi dùng `MergeSort` xếp hạng 167 phường tốn $O(w \log w)$. Tổng độ phức tạp là $O(n + w \log w)$ và thời gian chạy thực tế chỉ khoảng **10.6 mili-giây**.
-- Ở chế độ **Scatter Plot**, nhờ dùng **Binary Search** tìm biên `[lo, hi)`, độ phức tạp truy vấn giảm xuống còn $O(\log n + k)$. Với 49.658 dòng, tìm 2 đầu mút chỉ tốn tối đa 32 phép so sánh; thực tế đo được chỉ **2.58 mili-giây**.
-- Các thao tác quản trị trạng thái gồm **Undo/Redo** trên `CustomStack` và ghi log trên `CustomQueue` đều đạt $O(1)$ tuyệt đối.
-
-`[Chuyển Slide 10: Một lỗi thực tế thú vị đã phát hiện & khắc phục trong quá trình kiểm thử]`
-
-Một kinh nghiệm kiểm thử thực tế rất hay mà nhóm muốn chia sẻ thêm: khi chạy bộ test tự động trên macOS cài đặt vùng ngôn ngữ tiếng Việt (`vi_VN`), hàm `String.format("%.2f", ...)` mặc định của Java đã xuất dấu phẩy thập phân kiểu `8,30` thay vì dấu chấm `8.30`, làm JSON bị lỗi cú pháp khi trình duyệt đọc. Nhóm đã nhanh chóng phát hiện qua script test API, ép chuẩn `Locale.US` cho toàn bộ định dạng số JSON và bổ sung thêm giải mã ký tự Unicode `\uXXXX` trong lớp `SimpleJson` để ứng dụng chạy ổn định trên mọi hệ điều hành Windows lẫn macOS.
+`[Bấm nút "Export PNG" góc phải trên cùng]`
+Cuối cùng, bấm **Export PNG** là tải ngay hình biểu đồ hiện tại về máy dưới dạng ảnh `.png`.
 
 ---
 
-## 3.3. Minh chứng Git History, Hạn chế, Hướng phát triển & Kết luận (`28:00 – 30:00`)
+## 3.2. Độ phức tạp Big-O & Lỗi thực tế lúc làm (`25:30 – 28:00`)
 
-`[Chuyển Slide 11: Lịch sử Git Commits & Quy trình làm việc nhóm]`
-`[Hoặc mở nhanh cửa sổ GitHub / Terminal gõ git log --oneline]`
+`[Chuyển Slide 9: Bảng Big-O và thời gian chạy đo được]`
 
-Về yêu cầu bắt buộc sử dụng **Git**, nhóm tổ chức lịch sử commit rõ ràng theo từng giai đoạn phát triển: từ commit khởi tạo các cấu trúc dữ liệu lõi (`feat(dsa)`), đến backend và dữ liệu đã làm sạch (`feat(backend)`), giao diện Canvas (`feat(ui)`), commit sửa lỗi định dạng JSON (`fix(server)`), rồi đến tài liệu báo cáo và kịch bản (`docs`). Mỗi thành viên làm việc trên phần module phụ trách nên rất dễ đối chiếu và ghép mã nguồn.
+Mình tóm tắt nhanh độ phức tạp của toàn bộ chương trình với $n = 49.658$ tin đăng, $w = 167$ phường và $k$ là số tin nằm trong vùng đang Zoom:
+- Lúc mở máy, `MergeSort` xếp mảng diện tích mất $O(n \log n)$ thời gian và $O(n)$ bộ nhớ tạm — đo thực tế mất khoảng **8 mili-giây**.
+- Khi vẽ biểu đồ cột, gom nhóm bằng `CustomHashTable` tốn $O(n)$ và xếp 167 phường bằng `MergeSort` tốn $O(w \log w)$, tổng là $O(n + w \log w)$ — đo thực tế khoảng **5 đến 11 mili-giây**.
+- Khi Zoom/Pan trên Scatter Plot, **Binary Search** tìm hai đầu mút mất $O(\log n)$ (tối đa 32 phép so sánh) cộng với duyệt $k$ phần tử trong khung, tổng là $O(\log n + k)$ — đo thực tế chỉ **2.5 đến 10 mili-giây**.
+- Các thao tác **Undo/Redo** trên `CustomStack` và ghi log trên `CustomQueue` đều là $O(1)$.
 
-`[Chuyển Slide 12: Hạn chế & Hướng phát triển trong tương lai]`
+`[Chuyển Slide 10: Các lỗi thật nhóm gặp lúc test và cách sửa]`
 
-Nhìn nhận thẳng thắn các điểm nhóm thấy còn cấn khi chạy thử, hệ thống hiện có 4 hướng có thể cải tiến thêm trong tương lai:
-1. **Xử lý giá trị ngoại lai (Outliers):** Như lúc demo chỉ số `Avg Price / m²` có thấy ở `Bà Điểm`, vài tin đăng bị nhập sai đơn vị kéo lệch giá trung bình cộng. Về sau nhóm có thể bổ sung tính **Trung vị (Median)** hoặc bộ lọc ngoại lai IQR.
-2. **Tối ưu kéo thả Scatter ở góc nhìn rất rộng:** Khi zoom ra quá rộng trên `2.000 m²`, mỗi nhịp kéo chuột đều gọi API `/api/chart/scatter` nên trên máy yếu có thể hơi khựng nhẹ; thêm bước debounce và preview tạm trên Canvas sẽ mượt hơn nữa.
-3. **Cân bằng cây tìm kiếm & Nhãn trên màn hình hẹp:** Nâng cấp `BinarySearchTree` lên **AVL Tree** để đảm bảo $O(\log w)$ ngay cả khi dữ liệu nạp vào đã sắp sẵn; đồng thời tự động ẩn bớt nhãn trục X khi zoom ra 30–35 phường trên màn hình laptop dưới 1000 px.
-4. **Lập chỉ mục không gian 2 chiều:** Hiện Binary Search cắt lát trục X (diện tích) rồi mới lọc trục Y (giá). Nếu mở rộng lên vài triệu bản ghi thì nên dùng **KD-Tree** hoặc **QuadTree**.
+Trong lúc chạy thử, nhóm gặp hai lỗi khá thú vị và đã sửa xong:
+- Thứ nhất, trên máy Mac cài vùng tiếng Việt, lệnh `String.format("%.2f")` của Java tự xuất dấu phẩy kiểu `8,30` thay vì dấu chấm `8.30`, làm trình duyệt báo lỗi đọc JSON. Nhóm sửa lại bằng cách ép chuẩn `Locale.US` cho mọi chỗ xuất số JSON và thêm giải mã chữ Unicode `\uXXXX` trong `SimpleJson`.
+- Thứ hai, lúc bật nhiều loại hình ở biểu đồ cột và xếp từ thấp đến cao, nhìn từng cột màu lẻ thì có lúc cột sau thấp hơn cột trước vì `MergeSort` xếp theo trung bình tổng của cả phường. Nhóm đã thêm đường **`Overall (Rank)`** nối qua tâm các phường để nhìn một cái là hiểu ngay thứ tự sắp xếp.
+
+---
+
+## 3.3. Lịch sử Git, Hạn chế & Kết luận (`28:00 – 30:00`)
+
+`[Chuyển Slide 11: Lịch sử Git commits trên Terminal hoặc GitHub]`
+
+Về yêu cầu dùng **Git**, nhóm chia lịch sử commit rõ theo từng bước: tạo các cấu trúc dữ liệu lõi, làm sạch dữ liệu và viết backend Java, làm giao diện HTML5 Canvas, sửa lỗi định dạng JSON, tinh chỉnh giao diện, rồi viết báo cáo và kịch bản.
+
+`[Chuyển Slide 12: Hạn chế còn lại & hướng làm tốt hơn sau này]`
+
+Nói thẳng những điểm chương trình vẫn còn hạn chế để sau này nhóm cải thiện thêm:
+1. **Giá bị lệch do tin đăng gõ sai đơn vị:** Vì đang tính trung bình cộng, vài tin bị nhập thừa số 0 kéo giá trung bình của một số phường lên cao. Sau này có thể thêm tính **Trung vị (Median)** hoặc nút lọc bỏ ngoại lai.
+2. **Kéo Scatter ở góc rất rộng:** Khi thu nhỏ ra trên `2.000 m²`, kéo chuột nhanh sẽ gửi nhiều yêu cầu liên tiếp sang server; thêm bước chờ nhẹ (debounce) khi kéo sẽ mượt hơn trên máy yếu.
+3. **Cân bằng cây & nhãn trên màn hình nhỏ:** Hiện `BinarySearchTree` chưa tự cân bằng nên sau này có thể nâng lên **AVL Tree**; đồng thời khi mở trên màn hình nhỏ dưới 1000 px với hơn 25 phường, nên ẩn bớt nhãn xen kẽ cho khỏi sát nhau.
+4. **Tìm kiếm 2 chiều:** Hiện Binary Search cắt theo trục X trước rồi mới lọc trục Y; nếu dữ liệu lên vài triệu dòng thì nên đổi sang **KD-Tree** hoặc **QuadTree**.
 
 `[Chuyển Slide 13: Cảm ơn & Hỏi đáp]`
 
-Tóm lại, qua đồ án **Interactive Chart** này, nhóm mình đã vận dụng trọn vẹn các kiến thức cốt lõi của môn Data Structures and Algorithms vào một bài toán thực tế có quy mô gần 50.000 bản ghi — từ việc làm sạch dữ liệu, tự cài đặt 5 cấu trúc dữ liệu và 2 thuật toán bằng Java thuần, áp dụng 3 Design Patterns, cho tới xây dựng giao diện HTML5 Canvas tương tác mượt mà.
+Tóm lại, nhóm mình đã hoàn thành xong ứng dụng **Interactive Chart** chạy trên gần 50.000 tin đăng nhà đất TP.HCM, tự cài đặt toàn bộ cấu trúc dữ liệu và thuật toán bằng Java thuần, áp dụng 3 Design Patterns và vẽ trực tiếp trên HTML5 Canvas không dùng thư viện ngoài.
 
-Cảm ơn thầy Trần Thanh Tùng và các bạn đã lắng nghe bài trình bày của nhóm. Nhóm rất mong nhận được những góp ý và câu hỏi từ thầy và các bạn!
+Cảm ơn thầy Trần Thanh Tùng và các bạn đã lắng nghe. Nhóm mình rất mong nhận được câu hỏi và góp ý từ thầy và các bạn!
 
 ---
 
-# PHỤ LỤC HỖ TRỢ QUAY VIDEO & VẤN ĐÁP (KHÔNG ĐỌC TRONG VIDEO)
+# PHỤ LỤC NHỎ: 5 CÂU HỎI VẤN ĐÁP HAY GẶP (KHÔNG ĐỌC TRONG VIDEO)
 
-### Mẹo quay video 30 phút mượt và đúng giờ
-1. **Canh mốc giờ:** Đặt đồng hồ bấm giờ kế bên: TV1 chốt ở `10:00`, TV2 chốt ở `20:00`, TV3 chốt ở `29:30–30:00`.
-2. **Độ phân giải màn hình:** Khi quay phần mở code Java (TV1, TV2) và Demo trình duyệt (TV3), nên phóng chữ IDE lên `16–18pt` và zoom trình duyệt `100%–110%` để giảng viên đọc rõ trên video.
-3. **Chuẩn bị trước khi bấm quay:** Chạy thử `./run.sh` trước 1 lần để chắc chắn cổng `8080` không bị chiếm dụng, rồi tắt (`Ctrl+C`) để TV3 gõ `./run.sh` live trong lúc quay.
-
-### 5 câu hỏi vấn đáp giảng viên hay hỏi nhất (Chuẩn bị sẵn câu trả lời)
-1. **Tại sao không dùng `java.util.HashMap`, `Stack`, `LinkedList` có sẵn?**  
-   → Vì yêu cầu cốt lõi của môn DSA là hiểu và tự cài đặt cấu trúc dữ liệu bên trong (pointer `head`/`tail`/`top`, Separate Chaining + resize theo Load Factor 0.75, đệ quy BST/MergeSort).
-2. **Tại sao dùng MergeSort mà không dùng QuickSort cho 49.658 dòng?**  
-   → MergeSort đảm bảo $O(n \log n)$ ngay cả worst-case và có tính **stable**, tránh suy biến $O(n^2)$ khi dữ liệu diện tích/giá nhà có rất nhiều giá trị trùng lặp.
-3. **Tại sao `CustomHashTable` cần phép `(key.hashCode() & 0x7fffffff) % capacity`?**  
-   → Vì `hashCode()` trong Java trả về số `int` có dấu (có thể âm, thậm chí `Integer.MIN_VALUE`); phép `& 0x7fffffff` xóa bit dấu để chỉ số mảng luôn nằm trong `[0, capacity - 1]`.
-4. **Binary Search cắt lát Scatter Plot nhanh hơn quét thường bao nhiêu?**  
-   → Với $n = 49.658$, tìm `lowerBound` và `upperBound` chỉ tốn tối đa $2 \times 16 = 32$ phép so sánh ($O(\log n)$); khi zoom sâu vào một khoảng diện tích nhỏ, ta bỏ qua >90% dữ liệu không cần đọc.
-5. **Nếu người dùng muốn thêm một loại chỉ số mới (VD: Trung vị giá/m²), phải sửa ở đâu?**  
-   → Nhờ **Factory Pattern** (`ChartMetricFactory`), chỉ cần thêm 1 case mới trả về `MetricStrategy` trong `ChartMetricFactory.create()` và 1 `<option>` trên HTML — không cần sửa `MergeSort` hay `CanvasRenderer`.
+1. **Tại sao không dùng sẵn `HashMap`, `Stack`, `LinkedList` của Java?**  
+   → Để thực hành đúng yêu cầu môn DSA: tự viết quản lý con trỏ `head`/`tail`/`top`, tự cài bảng băm Separate Chaining với Load Factor 0.75, tự viết đệ quy BST và MergeSort.
+2. **Tại sao chọn MergeSort thay vì QuickSort?**  
+   → Vì dữ liệu diện tích nhà đất trùng lặp rất nhiều (50 m², 80 m², 100 m²). MergeSort đảm bảo luôn chạy $O(n \log n)$ ngay cả trường hợp xấu nhất và giữ ổn định thứ tự khi bằng nhau.
+3. **Tại sao trong `CustomHashTable` phải viết `(key.hashCode() & 0x7fffffff) % capacity`?**  
+   → Vì `hashCode()` trong Java có thể ra số âm; phép `& 0x7fffffff` xóa bit dấu âm đi để chỉ số bucket luôn từ `0` đến `capacity - 1`.
+4. **Tại sao bật nhiều màu mà có cột màu sau lại thấp hơn cột màu trước khi xếp tăng dần?**  
+   → Vì `MergeSort` xếp theo chỉ số tổng **`Overall (Rank)`** của cả phường (chính là đường màu đen nối trên biểu đồ), còn từng cột màu là giá trị riêng của từng loại nhà trong phường đó.
+5. **Nếu muốn thêm một chỉ số mới thì phải sửa những file nào?**  
+   → Nhờ **Factory Pattern** (`ChartMetricFactory`), chỉ cần thêm 1 nhánh `MetricStrategy` trong `ChartMetricFactory.java` và 1 dòng `<option>` trong `index.html`, không cần sửa `MergeSort` hay `CanvasRenderer`.
