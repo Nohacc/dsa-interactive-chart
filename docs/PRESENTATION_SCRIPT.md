@@ -21,7 +21,7 @@
 `[Show Slide 1: Cover slide — IT013IU Data Structures and Algorithms, Topic #4: Interactive Chart for HCMC Real Estate Listings, all 3 member names and Student IDs]`
 
 **Nghi:**
-Good morning, Dr. Tran Thanh Tung and everyone. My name is Nguyen Vu Phuong Nghi. Today, my team — including Nguyen Nhat Huy, Phung Le Minh Triet, and myself — will present our final group project for Data Structures and Algorithms. Our chosen topic is **Topic #4: Interactive Chart**.
+Good morning, Mr. Tung and everyone. My name is Nguyen Vu Phuong Nghi. Today, my team — including Nguyen Nhat Huy, Phung Le Minh Triet, and myself — will present our final group project for Data Structures and Algorithms. Our chosen topic is **Topic #4: Interactive Chart**.
 
 `[Switch to Slide 2: Real-world dataset context — Ho Chi Minh City Real Estate after the 2025 ward merger]`
 
@@ -183,7 +183,7 @@ That wraps up the DSA backend. Now I will pass the screen to **Phung Le Minh Tri
 `[Switch to Terminal inside the dsa-interactive-chart folder]`
 
 **Triet:**
-Thank you, Huy. Hello Dr. Tung and everyone, my name is Phung Le Minh Triet. I will now run our program live, demonstrate every interactive feature on the browser, and then go over our Big-O benchmarks, bugs we fixed, and limitations.
+Thank you, Huy. Hello Mr. Tung and everyone, my name is Phung Le Minh Triet. I will now run our program live, demonstrate every interactive feature on the browser, and then go over our Big-O benchmarks, bugs we fixed, and limitations.
 
 `[Run ./run.sh in Terminal; point to the console line "Loaded 49658 listings across 167 wards (MergeSort: ~8 ms)"]`
 
@@ -271,7 +271,7 @@ Looking honestly at our current system, there are four limitations we would impr
 
 To wrap up, our team built a complete, zero-dependency **Interactive Chart** application for 49,658 Ho Chi Minh City real estate listings across 167 merged wards, powered by five custom Java data structures, MergeSort, Binary Search, three OOP design patterns, and a pure HTML5 Canvas interface.
 
-Thank you, Dr. Tran Thanh Tung and everyone, for listening. We are happy to answer any questions!
+Thank you, Mr. Tung and everyone, for listening. We are happy to answer any questions!
 
 ---
 

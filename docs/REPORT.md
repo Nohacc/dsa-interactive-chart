@@ -3,7 +3,7 @@
 
 **University:** International University, Vietnam National University HCMC (HCMIU)  
 **Course:** Data Structures and Algorithms (IT013IU)  
-**Lecturer:** Dr. Tran Thanh Tung  
+**Lecturer:** Tran Thanh Tung  
 **Topic:** #4 Interactive Chart (Zoom In/Out and Multiple Series)  
 **Submission Date:** `[INSERT SUBMISSION DATE]`  
 **GitHub Repository:** `[INSERT GITHUB REPO URL]`
