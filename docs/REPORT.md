@@ -14,9 +14,9 @@
 
 | No. | Full Name | Student ID | Main Responsibilities | Contribution |
 | :---: | :--- | :--- | :--- | :---: |
-| 1 | `[INSERT MEMBER 1 NAME]` | `[INSERT ID]` | System architecture, OOP class diagrams, 3 design patterns (`Factory`, `Command`, `Observer`), report writing | 33.3% |
-| 2 | `[INSERT MEMBER 2 NAME]` | `[INSERT ID]` | CSV ward cleaning audit, Java data structures (`CustomStack`, `CustomQueue`, `DoublyLinkedList`, `CustomHashTable`, `BinarySearchTree`), `MergeSort` and `Binary Search` | 33.3% |
-| 3 | `[INSERT MEMBER 3 NAME]` | `[INSERT ID]` | Java HTTP server (`ChartHttpServer`, `SimpleJson`), HTML5 Canvas UI (`canvasRenderer.js`, `app.js`), testing and demo video | 33.3% |
+| 1 | Nguyễn Vũ Phương Nghi | ITCSIU22282 | System architecture, OOP class diagrams, 3 design patterns (`Factory`, `Command`, `Observer`), report writing | 33.3% |
+| 2 | Nguyễn Nhật Huy | ITDSIU25013 | CSV ward cleaning audit, Java data structures (`CustomStack`, `CustomQueue`, `DoublyLinkedList`, `CustomHashTable`, `BinarySearchTree`), `MergeSort` and `Binary Search` | 33.3% |
+| 3 | Phùng Lê Minh Triết | ITDSIU25054 | Java HTTP server (`ChartHttpServer`, `SimpleJson`), HTML5 Canvas UI (`canvasRenderer.js`, `app.js`), testing and demo video | 33.3% |
 
 ---
 
