@@ -28,7 +28,7 @@ public class ChartModel {
         "Nhà riêng", "Căn hộ chung cư", "Đất", "Kho, nhà xưởng", "Nhà trọ", "Khách sạn", "Văn phòng"
     };
     public static final String[] TYPE_COLORS = {
-        "#38bdf8", "#f472b6", "#34d399", "#fbbf24", "#a78bfa", "#fb7185", "#2dd4bf"
+        "#0f766e", "#2563eb", "#d97706", "#7c3aed", "#e11d48", "#0284c7", "#475569"
     };
 
     private Listing[] sortedByArea = new Listing[0];
@@ -37,7 +37,7 @@ public class ChartModel {
     private final DoublyLinkedList<ChartObserver> observers = new DoublyLinkedList<>();
     private final CommandManager history = new CommandManager();
 
-    private String metricKey = "pricePerM2";
+    private String metricKey = "count";
     private String wardFilter = "";
     private boolean sortDesc = true;
     private Viewport viewport = Viewport.defaultScatter();
@@ -104,7 +104,7 @@ public class ChartModel {
         activeSeries.addLast("Nhà riêng");
         activeSeries.addLast("Căn hộ chung cư");
         activeSeries.addLast("Đất");
-        metricKey = "pricePerM2";
+        metricKey = "count";
         wardFilter = "";
         sortDesc = true;
         viewport = Viewport.defaultScatter();
