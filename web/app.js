@@ -371,4 +371,5 @@ if (new URLSearchParams(location.search).get("mode") === "scatter") {
   document.getElementById("modeScatter").classList.add("active");
   document.getElementById("metricSection").style.display = "none";
 }
+if (location.hash === "#drawer") toggleDrawer(true);
 refreshAll();

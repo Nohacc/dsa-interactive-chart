@@ -5,8 +5,8 @@
 **Course:** Data Structures and Algorithms (IT013IU)  
 **Lecturer:** Tran Thanh Tung  
 **Topic:** #4 Interactive Chart (Zoom In/Out and Multiple Series)  
-**Submission Date:** `[INSERT SUBMISSION DATE]`  
-**GitHub Repository:** `[INSERT GITHUB REPO URL]`
+**Submission Date:** December 29, 2026  
+**GitHub Repository:** https://github.com/Nohacc/dsa-interactive-chart
 
 ### Group Members and Task Division
 
@@ -32,7 +32,7 @@ The main goal of the project was to implement the underlying data structures and
 ## 2. Dataset Preparation and Chart Rules
 
 ### 2.1 Cleaning the Raw CSV Dataset
-We started with two CSV files: the raw scraped file `data_public.csv` and the ward-mapped file `data_public_new_ward.csv`. Both files had 51,304 rows and 28 identical original columns, with the second file adding one column named `Phường/Xã Mới`. Before wiring the file into Java, we wrote a Python script to check whether the new ward names actually matched the old addresses in `Location`. The check turned up three real problems.
+We started with two CSV files stored in `data/`: the raw scraped file `data/data_public.csv` and the ward-mapped file `data/data_public_new_ward.csv`. Both files had 51,304 rows and 28 identical original columns, with the second file adding one column named `Phường/Xã Mới`. Before wiring the file into Java, we wrote a Python script to check whether the new ward names actually matched the old addresses in `Location`. The check turned up three real problems.
 
 First, 411 rows across 13 wards had mixed Unicode normalization (NFC vs. NFD). Words like `An Hội Tây`, `Bảy Hiền`, `Gò Vấp`, `Tân Bình`, `Tân Mỹ`, and `Xóm Chiếu` looked identical on screen, yet string comparison treated them as separate keys. That inflated the unique ward count from 166 to 179 and would have split those 13 wards into duplicate bars. We normalized every ward string to NFC.
 
@@ -310,13 +310,9 @@ The frontend uses a clean analytical layout (`HCMC Real Estate Chart`) with all 
    Shows the Binary Search sliced scatter view for `[0, 300] m² × [0, 30] B VND` with live axis coordinate labels, crosshair, and hover tooltip.  
    `[INSERT SCREENSHOT: Scatter Plot with hover crosshair, tooltip, and BinarySearch slice readout]`
 
-3. **BST Ward Search, Undo/Redo, and Data Drawer:**  
-   Shows alphabetical autocomplete suggestions from `BinarySearchTree`, active Undo/Redo controls, and the bottom drawer with the MergeSort-ranked ward table and `AuditLogObserver` queue.  
+3. **Ranked Ward Table and Observer Event Log Drawer:**  
+   Shows the bottom data drawer opened directly below the chart displaying the MergeSort-ranked ward table and `AuditLogObserver` event queue.  
    `[INSERT SCREENSHOT: Ward Search dropdown and bottom drawer showing Ranked Table / Observer Log]`
-
-4. **Exported PNG Output:**  
-   Shows a chart downloaded directly from the `<canvas>` element via `Export PNG`.  
-   `[INSERT SCREENSHOT: Exported PNG file]`
 
 ### 6.2 Git Commit History
 We tracked every stage in Git with modular commits separating DSA classes, backend APIs, UI updates, bug fixes, and documentation:
